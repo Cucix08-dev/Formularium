@@ -1,0 +1,323 @@
+[
+    {
+        "titolo": "Successioni e limiti",
+        "sezioni": [
+            {
+                "titolo": "Progressioni",
+                "formule": [
+                    [
+                        "Aritmetica, termine n-esimo",
+                        "aₙ = a₁ + (n−1)d"
+                    ],
+                    [
+                        "Aritmetica, somma dei primi n termini",
+                        "Sₙ = n(a₁+aₙ)/2"
+                    ],
+                    [
+                        "Geometrica, termine n-esimo",
+                        "aₙ = a₁qⁿ⁻¹"
+                    ],
+                    [
+                        "Geometrica, somma dei primi n termini",
+                        "Sₙ = a₁(1−qⁿ)/(1−q), q ≠ 1"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Limiti notevoli",
+                "formule": [
+                    [
+                        "Seno",
+                        "lim x→0  sin x / x = 1"
+                    ],
+                    [
+                        "Coseno",
+                        "lim x→0  (1−cos x)/x² = 1/2"
+                    ],
+                    [
+                        "Numero e",
+                        "lim x→∞  (1 + 1/x)ˣ = e"
+                    ],
+                    [
+                        "Logaritmo",
+                        "lim x→0  ln(1+x)/x = 1"
+                    ],
+                    [
+                        "Esponenziale",
+                        "lim x→0  (eˣ−1)/x = 1"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Continuità",
+                "formule": [
+                    [
+                        "Definizione",
+                        "lim x→x₀ f(x) = f(x₀)"
+                    ],
+                    [
+                        "Teorema degli zeri",
+                        "f continua su [a,b], f(a)f(b) < 0 ⇒ ∃c: f(c) = 0"
+                    ],
+                    [
+                        "Weierstrass",
+                        "f continua su [a,b] ⇒ ammette massimo e minimo"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Derivate",
+        "sezioni": [
+            {
+                "titolo": "Derivate fondamentali",
+                "formule": [
+                    [
+                        "Definizione",
+                        "f′(x) = lim h→0  (f(x+h) − f(x))/h"
+                    ],
+                    [
+                        "Costante",
+                        "D c = 0"
+                    ],
+                    [
+                        "Identità",
+                        "D x = 1"
+                    ],
+                    [
+                        "Potenza",
+                        "D xᵅ = α xᵅ⁻¹"
+                    ],
+                    [
+                        "Radice quadrata",
+                        "D √x = 1/(2√x)"
+                    ],
+                    [
+                        "Reciproco",
+                        "D (1/x) = −1/x²"
+                    ],
+                    [
+                        "Esponenziale",
+                        "D aˣ = aˣ ln a"
+                    ],
+                    [
+                        "Esponenziale naturale",
+                        "D eˣ = eˣ"
+                    ],
+                    [
+                        "Logaritmo naturale",
+                        "D ln|x| = 1/x"
+                    ],
+                    [
+                        "Logaritmo generico",
+                        "D logₐ x = 1/(x ln a)  (a > 0, a ≠ 1)"
+                    ],
+                    [
+                        "Seno",
+                        "D sin x = cos x"
+                    ],
+                    [
+                        "Coseno",
+                        "D cos x = −sin x"
+                    ],
+                    [
+                        "Tangente",
+                        "D tan x = 1/cos²x = 1 + tan²x"
+                    ],
+                    [
+                        "Cotangente",
+                        "D cot x = −1/sin²x = −(1 + cot²x)"
+                    ],
+                    [
+                        "Secante",
+                        "D sec x = sec x tan x"
+                    ],
+                    [
+                        "Cosecante",
+                        "D csc x = −csc x cot x"
+                    ],
+                    [
+                        "Arcoseno",
+                        "D arcsin x = 1/√(1−x²)"
+                    ],
+                    [
+                        "Arcocoseno",
+                        "D arccos x = −1/√(1−x²)"
+                    ],
+                    [
+                        "Arcotangente",
+                        "D arctan x = 1/(1+x²)"
+                    ],
+                    [
+                        "Arcocotangente",
+                        "D arccot x = −1/(1+x²)"
+                    ],
+                    [
+                        "Seno iperbolico",
+                        "D sinh x = cosh x"
+                    ],
+                    [
+                        "Coseno iperbolico",
+                        "D cosh x = sinh x"
+                    ],
+                    [
+                        "Tangente iperbolica",
+                        "D tanh x = 1/cosh²x"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Regole e teoremi",
+                "formule": [
+                    [
+                        "Somma",
+                        "(f + g)′ = f′ + g′"
+                    ],
+                    [
+                        "Differenza",
+                        "(f − g)′ = f′ − g′"
+                    ],
+                    [
+                        "Costante per funzione",
+                        "(c f)′ = c f′"
+                    ],
+                    [
+                        "Prodotto",
+                        "(fg)′ = f′g + fg′"
+                    ],
+                    [
+                        "Quoziente",
+                        "(f/g)′ = (f′g − fg′)/g²"
+                    ],
+                    [
+                        "Catena",
+                        "D f(g(x)) = f′(g(x)) g′(x)"
+                    ],
+                    [
+                        "Funzione inversa",
+                        "(f⁻¹)′(y) = 1/f′(x),  con y = f(x)"
+                    ],
+                    [
+                        "Lagrange",
+                        "f′(c) = (f(b)−f(a))/(b−a)  (f continua su [a,b], derivabile in (a,b))"
+                    ],
+                    [
+                        "De l’Hôpital",
+                        "per 0/0 o ∞/∞: lim f/g = lim f′/g′, se quest’ultimo esiste (g′ ≠ 0)"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Integrali",
+        "sezioni": [
+            {
+                "titolo": "Integrali immediati",
+                "formule": [
+                    [
+                        "Potenza",
+                        "∫xᵅ dx = xᵅ⁺¹/(α+1) + c  (α ≠ −1)"
+                    ],
+                    [
+                        "Reciproco",
+                        "∫dx/x = ln|x| + c"
+                    ],
+                    [
+                        "Esponenziale",
+                        "∫eˣ dx = eˣ + c"
+                    ],
+                    [
+                        "Integrale del seno",
+                        "∫sin x dx = −cos x + c"
+                    ],
+                    [
+                        "Integrale del coseno",
+                        "∫cos x dx = sin x + c"
+                    ],
+                    [
+                        "Arcotangente",
+                        "∫dx/(1+x²) = arctan x + c"
+                    ],
+                    [
+                        "Arcoseno",
+                        "∫dx/√(1−x²) = arcsin x + c"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Metodi di integrazione",
+                "formule": [
+                    [
+                        "Per parti",
+                        "∫f g′ dx = fg − ∫f′g dx"
+                    ],
+                    [
+                        "Sostituzione",
+                        "∫f(g(x)) g′(x) dx = ∫f(t) dt,  t = g(x)"
+                    ],
+                    [
+                        "Fondamentale del calcolo",
+                        "∫ₐᵇ f(x) dx = F(b) − F(a)  (f continua, F′ = f)"
+                    ],
+                    [
+                        "Media integrale",
+                        "f(c) = (1/(b−a)) ∫ₐᵇ f(x) dx  (f continua)"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Serie e Taylor",
+        "sezioni": [
+            {
+                "titolo": "Serie numeriche",
+                "formule": [
+                    [
+                        "Geometrica",
+                        "Σₙ₌₀^∞ qⁿ = 1/(1−q)  se |q| < 1"
+                    ],
+                    [
+                        "Armonica generalizzata",
+                        "Σ 1/nᵅ converge ⇔ α > 1"
+                    ],
+                    [
+                        "Rapporto (termini positivi)",
+                        "aₙ₊₁/aₙ → L: L<1 converge, L>1 diverge"
+                    ],
+                    [
+                        "Leibniz",
+                        "Σ(−1)ⁿbₙ converge se bₙ decresce a 0"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Sviluppi di Maclaurin (x→0)",
+                "formule": [
+                    [
+                        "Esponenziale",
+                        "eˣ = 1 + x + x²/2 + x³/6 + o(x³)"
+                    ],
+                    [
+                        "Seno",
+                        "sin x = x − x³/6 + x⁵/120 + o(x⁶)"
+                    ],
+                    [
+                        "Coseno",
+                        "cos x = 1 − x²/2 + x⁴/24 + o(x⁵)"
+                    ],
+                    [
+                        "Logaritmo",
+                        "ln(1+x) = x − x²/2 + x³/3 + o(x³)"
+                    ],
+                    [
+                        "Binomiale",
+                        "(1+x)ᵅ = 1 + αx + α(α−1)x²/2 + o(x²)"
+                    ]
+                ]
+            }
+        ]
+    }
+]

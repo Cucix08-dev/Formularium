@@ -1,0 +1,121 @@
+[
+    {
+        "titolo": "Aritmetica",
+        "sezioni": [
+            {
+                "titolo": "Proprietà delle operazioni",
+                "formule": [
+                    [
+                        "Commutativa (addizione)",
+                        "a + b = b + a"
+                    ],
+                    [
+                        "Commutativa (moltiplicazione)",
+                        "ab = ba"
+                    ],
+                    [
+                        "Associativa (addizione)",
+                        "(a + b) + c = a + (b + c)"
+                    ],
+                    [
+                        "Associativa (moltiplicazione)",
+                        "(ab)c = a(bc)"
+                    ],
+                    [
+                        "Distributiva",
+                        "a(b + c) = ab + ac"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Potenze e radici",
+                "formule": [
+                    [
+                        "Prodotto",
+                        "aᵐ · aⁿ = aᵐ⁺ⁿ"
+                    ],
+                    [
+                        "Quoziente",
+                        "aᵐ / aⁿ = aᵐ⁻ⁿ  (a ≠ 0)"
+                    ],
+                    [
+                        "Potenza di potenza",
+                        "(aᵐ)ⁿ = aᵐⁿ"
+                    ],
+                    [
+                        "Esponente negativo",
+                        "a⁻ⁿ = 1/aⁿ  (a ≠ 0)"
+                    ],
+                    [
+                        "Esponente frazionario",
+                        "a^(m/n) = ⁿ√(aᵐ)  (a > 0)"
+                    ],
+                    [
+                        "Radice di un prodotto",
+                        "ⁿ√(ab) = ⁿ√a · ⁿ√b  (a, b ≥ 0)"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Divisibilità e proporzioni",
+                "formule": [
+                    [
+                        "MCD e mcm",
+                        "MCD(a,b) · mcm(a,b) = ab  (a, b > 0)"
+                    ],
+                    [
+                        "Proporzione",
+                        "a : b = c : d  ⇔  ad = bc"
+                    ],
+                    [
+                        "Percentuale",
+                        "p% di N = N · p/100"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Insiemi e logica",
+        "sezioni": [
+            {
+                "titolo": "Insiemi",
+                "formule": [
+                    [
+                        "Prima legge di De Morgan",
+                        "(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ"
+                    ],
+                    [
+                        "Seconda legge di De Morgan",
+                        "(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ"
+                    ],
+                    [
+                        "Cardinalità dell’unione",
+                        "|A ∪ B| = |A| + |B| − |A ∩ B|"
+                    ],
+                    [
+                        "Insieme delle parti",
+                        "|P(A)| = 2ⁿ  se |A| = n"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Logica",
+                "formule": [
+                    [
+                        "Implicazione",
+                        "(p ⇒ q) ≡ (¬p ∨ q)"
+                    ],
+                    [
+                        "Contronominale",
+                        "(p ⇒ q) ≡ (¬q ⇒ ¬p)"
+                    ],
+                    [
+                        "Negazione dei quantificatori",
+                        "¬∀x P(x) ≡ ∃x ¬P(x)"
+                    ]
+                ]
+            }
+        ]
+    }
+]

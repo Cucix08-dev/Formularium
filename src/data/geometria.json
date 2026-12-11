@@ -1,0 +1,136 @@
+[
+    {
+        "titolo": "Geometria",
+        "sezioni": [
+            {
+                "titolo": "Figure piane",
+                "formule": [
+                    [
+                        "Triangolo",
+                        "A = bh/2"
+                    ],
+                    [
+                        "Erone",
+                        "A = √(p(p−a)(p−b)(p−c)),  p semiperimetro"
+                    ],
+                    [
+                        "Pitagora",
+                        "c² = a² + b²"
+                    ],
+                    [
+                        "Trapezio",
+                        "A = (B + b)h/2"
+                    ],
+                    [
+                        "Rombo",
+                        "A = d₁d₂/2"
+                    ],
+                    [
+                        "Circonferenza",
+                        "C = 2πr"
+                    ],
+                    [
+                        "Area del cerchio",
+                        "A = πr²"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Solidi",
+                "formule": [
+                    [
+                        "Parallelepipedo",
+                        "V = abc"
+                    ],
+                    [
+                        "Cilindro, volume",
+                        "V = πr²h"
+                    ],
+                    [
+                        "Cilindro, area laterale",
+                        "Sₗ = 2πrh"
+                    ],
+                    [
+                        "Cono, volume",
+                        "V = πr²h/3"
+                    ],
+                    [
+                        "Cono, area laterale",
+                        "Sₗ = πra  (a apotema)"
+                    ],
+                    [
+                        "Piramide",
+                        "V = A_base · h/3"
+                    ],
+                    [
+                        "Sfera, volume",
+                        "V = 4πr³/3"
+                    ],
+                    [
+                        "Sfera, superficie",
+                        "S = 4πr²"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Geometria analitica",
+        "sezioni": [
+            {
+                "titolo": "Punti e rette",
+                "formule": [
+                    [
+                        "Distanza",
+                        "d = √((x₂−x₁)² + (y₂−y₁)²)"
+                    ],
+                    [
+                        "Punto medio",
+                        "M = ((x₁+x₂)/2, (y₁+y₂)/2)"
+                    ],
+                    [
+                        "Retta",
+                        "y = mx + q"
+                    ],
+                    [
+                        "Coefficiente angolare",
+                        "m = Δy/Δx"
+                    ],
+                    [
+                        "Perpendicolarità",
+                        "m · m′ = −1"
+                    ],
+                    [
+                        "Distanza punto-retta",
+                        "d = |ax₀+by₀+c| / √(a²+b²)"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Coniche",
+                "formule": [
+                    [
+                        "Circonferenza",
+                        "(x−α)² + (y−β)² = r²"
+                    ],
+                    [
+                        "Parabola, vertice",
+                        "V = (−b/2a, −Δ/4a)"
+                    ],
+                    [
+                        "Ellisse",
+                        "x²/a² + y²/b² = 1"
+                    ],
+                    [
+                        "Iperbole",
+                        "x²/a² − y²/b² = 1"
+                    ],
+                    [
+                        "Asintoti",
+                        "y = ±(b/a)x"
+                    ]
+                ]
+            }
+        ]
+    }
+]

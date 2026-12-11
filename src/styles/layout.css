@@ -1,0 +1,506 @@
+* {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--riga) transparent;
+}
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--riga);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blu);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+html, body, #root {
+    height: 100%;
+}
+#root {
+    display: flex;
+    flex-direction: column;
+}
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--inchiostro);
+    font: 17px/1.6 "STIX Two Text", Cambria, serif;
+}
+header {
+    flex: 0 0 auto;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: .7rem 1rem;
+    background: var(--carta);
+    border-bottom: 2px solid var(--blu);
+}
+header strong {
+    font-size: 1.4rem;
+}
+input, button {
+    font: inherit;
+    color: inherit;
+    background: var(--carta);
+    border: 1px solid var(--riga);
+    border-radius: 4px;
+    padding: .35rem .7rem;
+}
+.menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border-radius: 8px;
+}
+.menu:hover {
+    background: var(--fondo);
+}
+.menu svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+.ricerca {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex: 1;
+    min-width: 0;
+    max-width: 28rem;
+    margin-left: auto;
+    padding: .35rem .85rem;
+    background: var(--carta);
+    border: 1px solid var(--riga);
+    border-radius: 999px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ricerca:focus-within {
+    border-color: var(--blu);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blu) 25%, transparent);
+}
+.ricerca .icona-ricerca {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: var(--blu);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: .7;
+}
+.ricerca input {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline: none;
+}
+.ricerca input::placeholder {
+    color: var(--inchiostro);
+    opacity: .45;
+}
+button {
+    cursor: pointer;
+}
+button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+.libro {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    max-width: 75rem;
+    width: 100%;
+    margin: auto;
+}
+.indice {
+    position: sticky;
+    top: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+}
+.indice-interno {
+    min-height: 0;
+}
+.indice-testa {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    padding: 1rem 1rem .6rem;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--riga);
+}
+.indice-testa h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--blu);
+    letter-spacing: .02em;
+}
+.indice-testa span {
+    font-size: .75rem;
+    opacity: .6;
+    white-space: nowrap;
+}
+.indice-lista {
+    padding: .6rem .5rem 1.5rem;
+}
+.capitolo {
+    margin-bottom: .15rem;
+}
+.capitolo-titolo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    border: 0;
+    background: none;
+    text-align: left;
+    padding: .45rem .55rem;
+    border-radius: 6px;
+    color: var(--inchiostro);
+    font-weight: 600;
+    line-height: 1.3;
+}
+.capitolo-titolo:hover {
+    background: var(--carta);
+}
+.capitolo.attivo .capitolo-titolo {
+    background: var(--carta);
+    color: var(--blu);
+    box-shadow: inset 3px 0 0 var(--blu);
+}
+.num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-size: .75rem;
+    font-weight: 700;
+    background: var(--carta);
+    border: 1px solid var(--riga);
+    color: var(--blu);
+}
+.capitolo.attivo .num {
+    background: var(--blu);
+    border-color: var(--blu);
+    color: var(--carta);
+}
+.nome {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.sezioni {
+    margin: .1rem 0 .5rem 1.05rem;
+    padding-left: .55rem;
+    border-left: 2px solid var(--riga);
+}
+.sezione {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: none;
+    text-align: left;
+    padding: .3rem .5rem;
+    border-radius: 4px;
+    font-size: .9rem;
+    line-height: 1.35;
+    color: var(--inchiostro);
+    opacity: .8;
+}
+.sezione:hover {
+    background: var(--carta);
+    opacity: 1;
+}
+.sezione.attiva {
+    background: var(--carta);
+    color: var(--blu);
+    font-weight: 600;
+    opacity: 1;
+    box-shadow: inset 2px 0 0 var(--blu);
+}
+.foglio {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background: var(--carta);
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    border-left: 6px double var(--riga);
+    perspective: 1600px;
+    overflow-x: clip;
+}
+.foglio:not(.sfogliabile) {
+    overflow-y: auto;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+.pagina {
+    padding: 2rem 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+.foglio.sfogliabile .pagina {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+.foglio.sfogliabile .pagina > h1 {
+    margin-top: 0;
+}
+.libro.carica .foglio .pagina {
+    animation: sezione-carica 1s cubic-bezier(.2, .7, .2, 1) both;
+}
+.occhiello {
+    margin: 0 0 .2rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blu);
+    opacity: .7;
+}
+.pagina.uscita[data-dir="avanti"] {
+    animation: pagina-esce-sinistra .34s cubic-bezier(.4, 0, .7, 1) forwards;
+}
+.pagina.uscita[data-dir="indietro"] {
+    animation: pagina-esce-destra .34s cubic-bezier(.4, 0, .7, 1) forwards;
+}
+.pagina.entrata[data-dir="avanti"] {
+    animation: pagina-entra-destra .4s cubic-bezier(.2, .7, .2, 1) both;
+}
+.pagina.entrata[data-dir="indietro"] {
+    animation: pagina-entra-sinistra .4s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes pagina-esce-sinistra {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-7%) scale(.96) rotate(-1.5deg);
+    }
+}
+@keyframes pagina-esce-destra {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(7%) scale(.96) rotate(1.5deg);
+    }
+}
+@keyframes pagina-entra-destra {
+    from {
+        opacity: 0;
+        transform: translateX(7%) scale(.96) rotate(1.5deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+    }
+}
+@keyframes pagina-entra-sinistra {
+    from {
+        opacity: 0;
+        transform: translateX(-7%) scale(.96) rotate(-1.5deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0deg);
+    }
+}
+@keyframes capitolo-appare {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes capitolo-sparisci {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+@keyframes testa-sparisci {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+@keyframes sezione-carica {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pagina {
+        animation: none !important;
+    }
+    .indice {
+        transition: none !important;
+    }
+    .indice.aperto .capitolo {
+        animation: none !important;
+    }
+    .indice.chiudendo .capitolo,
+    .indice.chiudendo .indice-testa {
+        animation: none !important;
+    }
+    .libro.carica .indice-testa,
+    .libro.carica .indice .capitolo {
+        animation: none !important;
+    }
+}
+@media (min-width: 761px) {
+    .libro.carica .indice-testa {
+        animation: capitolo-appare .55s ease both;
+    }
+    .libro.carica .indice .capitolo {
+        animation: capitolo-appare .55s cubic-bezier(.2, .7, .2, 1) both;
+    }
+}
+h1 {
+    color: var(--blu);
+    line-height: 1.2;
+}
+section {
+    scroll-margin-top: 1rem;
+    margin-bottom: 2.5rem;
+}
+section h2 {
+    border-bottom: 1px solid var(--blu);
+    font-size: 1.3rem;
+}
+small {
+    float: right;
+    font-size: .8rem;
+    font-weight: 400;
+}
+dl div {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--riga);
+}
+dd {
+    margin: 0;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+.sfoglia {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--riga);
+    background: var(--carta);
+}
+@media (max-width: 760px) {
+    .menu {
+        display: flex;
+    }
+    header strong {
+        display: none;
+    }
+    .libro {
+        display: block;
+    }
+    .indice {
+        display: grid;
+        grid-template-rows: 0fr;
+        position: static;
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+        transition: grid-template-rows .6s cubic-bezier(.2, .7, .2, 1);
+    }
+    .indice.aperto {
+        grid-template-rows: 1fr;
+    }
+    .indice.aperto .capitolo {
+        animation: capitolo-appare .45s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .indice.chiudendo .capitolo {
+        animation: capitolo-sparisci .28s ease both;
+    }
+    .indice.chiudendo .indice-testa {
+        animation: testa-sparisci .2s ease both;
+    }
+    .indice:not(.aperto) {
+        transition-duration: .52s;
+    }
+    .indice:not(.aperto) .capitolo,
+    .indice:not(.aperto) .indice-testa {
+        opacity: 0;
+    }
+    .indice-interno {
+        min-height: 0;
+        overflow: hidden;
+    }
+    .foglio {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    .foglio.sfogliabile .pagina {
+        overflow: visible;
+        padding: 0;
+    }
+    dl div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

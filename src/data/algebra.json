@@ -1,0 +1,134 @@
+[
+    {
+        "titolo": "Algebra",
+        "sezioni": [
+            {
+                "titolo": "Prodotti notevoli",
+                "formule": [
+                    [
+                        "Quadrato di binomio",
+                        "(a ± b)² = a² ± 2ab + b²"
+                    ],
+                    [
+                        "Cubo di binomio",
+                        "(a ± b)³ = a³ ± 3a²b + 3ab² ± b³"
+                    ],
+                    [
+                        "Differenza di quadrati",
+                        "a² − b² = (a − b)(a + b)"
+                    ],
+                    [
+                        "Somma e differenza di cubi",
+                        "a³ ± b³ = (a ± b)(a² ∓ ab + b²)"
+                    ],
+                    [
+                        "Quadrato di trinomio",
+                        "(a+b+c)² = a²+b²+c²+2ab+2ac+2bc"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Equazioni e disequazioni",
+                "formule": [
+                    [
+                        "Primo grado",
+                        "ax + b = 0 ⇒ x = −b/a  (a ≠ 0)"
+                    ],
+                    [
+                        "Secondo grado",
+                        "x = (−b ± √Δ) / 2a,  Δ = b² − 4ac"
+                    ],
+                    [
+                        "Somma delle radici",
+                        "x₁ + x₂ = −b/a"
+                    ],
+                    [
+                        "Prodotto delle radici",
+                        "x₁x₂ = c/a"
+                    ],
+                    [
+                        "Valore assoluto",
+                        "|x| < k ⇔ −k < x < k  (k > 0)"
+                    ],
+                    [
+                        "Disuguaglianza triangolare",
+                        "|a + b| ≤ |a| + |b|"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Esponenziali e logaritmi",
+        "sezioni": [
+            {
+                "titolo": "Logaritmi",
+                "formule": [
+                    [
+                        "Definizione",
+                        "logₐ b = x ⇔ aˣ = b  (a > 0, a ≠ 1, b > 0)"
+                    ],
+                    [
+                        "Prodotto",
+                        "logₐ(xy) = logₐx + logₐy"
+                    ],
+                    [
+                        "Quoziente",
+                        "logₐ(x/y) = logₐx − logₐy"
+                    ],
+                    [
+                        "Potenza",
+                        "logₐ(xᵏ) = k logₐx"
+                    ],
+                    [
+                        "Cambio di base",
+                        "logₐx = ln x / ln a"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Combinatoria e probabilità",
+        "sezioni": [
+            {
+                "titolo": "Calcolo combinatorio",
+                "formule": [
+                    [
+                        "Permutazioni",
+                        "Pₙ = n!"
+                    ],
+                    [
+                        "Disposizioni",
+                        "Dₙ,ₖ = n! / (n−k)!"
+                    ],
+                    [
+                        "Combinazioni",
+                        "C(n,k) = n! / (k!(n−k)!)"
+                    ],
+                    [
+                        "Binomio di Newton",
+                        "(a+b)ⁿ = Σₖ₌₀ⁿ C(n,k) aⁿ⁻ᵏ bᵏ"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Probabilità",
+                "formule": [
+                    [
+                        "Unione",
+                        "P(A∪B) = P(A) + P(B) − P(A∩B)"
+                    ],
+                    [
+                        "Condizionata",
+                        "P(A|B) = P(A∩B) / P(B)"
+                    ],
+                    [
+                        "Bayes",
+                        "P(A|B) = P(B|A) P(A) / P(B)"
+                    ]
+                ]
+            }
+        ]
+    }
+]

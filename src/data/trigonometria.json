@@ -1,0 +1,249 @@
+[
+    {
+        "titolo": "Gradi e radianti",
+        "sezioni": [
+            {
+                "titolo": "Gradi e radianti",
+                "formule": [
+                    [
+                        "Da gradi a radianti",
+                        "rad = deg · π/180"
+                    ],
+                    [
+                        "Da radianti a gradi",
+                        "deg = rad · 180/π"
+                    ],
+                    [
+                        "0°",
+                        "0"
+                    ],
+                    [
+                        "30°",
+                        "π/6"
+                    ],
+                    [
+                        "45°",
+                        "π/4"
+                    ],
+                    [
+                        "60°",
+                        "π/3"
+                    ],
+                    [
+                        "90°",
+                        "π/2"
+                    ],
+                    [
+                        "120°",
+                        "2π/3"
+                    ],
+                    [
+                        "135°",
+                        "3π/4"
+                    ],
+                    [
+                        "150°",
+                        "5π/6"
+                    ],
+                    [
+                        "180°",
+                        "π"
+                    ],
+                    [
+                        "210°",
+                        "7π/6"
+                    ],
+                    [
+                        "225°",
+                        "5π/4"
+                    ],
+                    [
+                        "240°",
+                        "4π/3"
+                    ],
+                    [
+                        "270°",
+                        "3π/2"
+                    ],
+                    [
+                        "300°",
+                        "5π/3"
+                    ],
+                    [
+                        "315°",
+                        "7π/4"
+                    ],
+                    [
+                        "330°",
+                        "11π/6"
+                    ],
+                    [
+                        "360°",
+                        "2π"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Trigonometria",
+        "sezioni": [
+            {
+                "titolo": "Angoli notevoli",
+                "formule": [
+                    [
+                        "Seno 30°",
+                        "sin = 1/2"
+                    ],
+                    [
+                        "Coseno 30°",
+                        "cos = √3/2"
+                    ],
+                    [
+                        "Tangente 30°",
+                        "tan = √3/3"
+                    ],
+                    [
+                        "Seno e coseno 45°",
+                        "sin = cos = √2/2"
+                    ],
+                    [
+                        "Tangente 45°",
+                        "tan = 1"
+                    ],
+                    [
+                        "Seno 60°",
+                        "sin = √3/2"
+                    ],
+                    [
+                        "Coseno 60°",
+                        "cos = 1/2"
+                    ],
+                    [
+                        "Tangente 60°",
+                        "tan = √3"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Goniometria",
+                "formule": [
+                    [
+                        "Circonferenza unitaria",
+                        "P(cos α, sin α)"
+                    ],
+                    [
+                        "Seno",
+                        "sin α = y"
+                    ],
+                    [
+                        "Coseno",
+                        "cos α = x"
+                    ],
+                    [
+                        "Tangente",
+                        "tan α = sin α / cos α  (cos α ≠ 0)"
+                    ],
+                    [
+                        "Periodicità del seno",
+                        "sin(α+2π) = sin α"
+                    ],
+                    [
+                        "Periodicità del coseno",
+                        "cos(α+2π) = cos α"
+                    ],
+                    [
+                        "Periodicità della tangente",
+                        "tan(α+π) = tan α"
+                    ],
+                    [
+                        "I quadrante",
+                        "+ + +  (sin, cos, tan)"
+                    ],
+                    [
+                        "II quadrante",
+                        "+ − −  (sin, cos, tan)"
+                    ],
+                    [
+                        "III quadrante",
+                        "− − +  (sin, cos, tan)"
+                    ],
+                    [
+                        "IV quadrante",
+                        "− + −  (sin, cos, tan)"
+                    ],
+                    [
+                        "Seno (π−α)",
+                        "sin(π−α) = sin α"
+                    ],
+                    [
+                        "Coseno (π−α)",
+                        "cos(π−α) = −cos α"
+                    ],
+                    [
+                        "Seno (π+α)",
+                        "sin(π+α) = −sin α"
+                    ],
+                    [
+                        "Coseno (π+α)",
+                        "cos(π+α) = −cos α"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Identità goniometriche",
+                "formule": [
+                    [
+                        "Fondamentale",
+                        "sin²x + cos²x = 1"
+                    ],
+                    [
+                        "Tangente",
+                        "tan x = sin x / cos x"
+                    ],
+                    [
+                        "Somma, seno",
+                        "sin(a±b) = sin a cos b ± cos a sin b"
+                    ],
+                    [
+                        "Somma, coseno",
+                        "cos(a±b) = cos a cos b ∓ sin a sin b"
+                    ],
+                    [
+                        "Duplicazione, seno",
+                        "sin 2x = 2 sin x cos x"
+                    ],
+                    [
+                        "Duplicazione, coseno",
+                        "cos 2x = cos²x − sin²x"
+                    ],
+                    [
+                        "Bisezione, seno",
+                        "sin²(x/2) = (1−cos x)/2"
+                    ],
+                    [
+                        "Bisezione, coseno",
+                        "cos²(x/2) = (1+cos x)/2"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Triangoli qualsiasi",
+                "formule": [
+                    [
+                        "Teorema dei seni",
+                        "a/sin α = b/sin β = c/sin γ = 2R"
+                    ],
+                    [
+                        "Teorema del coseno",
+                        "c² = a² + b² − 2ab cos γ"
+                    ],
+                    [
+                        "Area",
+                        "A = (1/2) ab sin γ"
+                    ]
+                ]
+            }
+        ]
+    }
+]
