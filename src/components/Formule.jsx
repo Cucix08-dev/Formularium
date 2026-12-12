@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Formula from "./Formula.jsx";
 import { idFormula, testoFormula } from "../lib/dati.js";
 import { evidenzia } from "../lib/evidenzia.jsx";
+import TabellaFormula from "./TabellaFormula.jsx";
 
 function copiaTesto(testo) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -46,7 +47,9 @@ export default function Formule({ formule, capitolo, sezione, query = "", prefer
                     <div key={nome} className="formula-riga">
                         <dt>{evidenzia(nome, query)}</dt>
                         <dd>
-                            {Array.isArray(formula) ? (
+                            {formula && !Array.isArray(formula) && typeof formula === "object" ? (
+                                <TabellaFormula dati={formula} query={query} />
+                            ) : Array.isArray(formula) ? (
                                 <ol className="passi">
                                     {formula.map((passo, i) => (
                                         <li key={i}>

@@ -1,0 +1,109 @@
+[
+    {
+        "titolo": "Sistemi e numeri complessi",
+        "sezioni": [
+            {
+                "titolo": "Sistemi e disequazioni lineari",
+                "formule": [
+                    ["Sistema 2×2", "a₁x + b₁y = c₁;  a₂x + b₂y = c₂"],
+                    ["Sostituzione", "a₁x + b₁y = c₁ ⇒ x = (c₁ − b₁y)/a₁; sostituire nella seconda (a₁ ≠ 0)"],
+                    ["Eliminazione", "moltiplicare le equazioni e sommarle per eliminare una variabile"],
+                    ["Disequazione lineare", "ax + b > 0 ⇒ x > −b/a (a > 0);  x < −b/a (a < 0)"],
+                    ["Sistema di disequazioni", "Soluzione = intersezione degli insiemi soluzione delle singole disequazioni"]
+                ]
+            },
+            {
+                "titolo": "Numeri complessi",
+                "formule": [
+                    ["Unità immaginaria", "i² = −1;  z = a + bi"],
+                    ["Somma e prodotto", "(a + bi) ± (c + di) = (a ± c) + (b ± d)i;  (a + bi)(c + di) = (ac − bd) + (ad + bc)i"],
+                    ["Coniugato e modulo", "z̄ = a − bi;  |z| = √(a² + b²);  z·z̄ = |z|²"],
+                    ["Quoziente", "(a + bi)/(c + di) = ((a + bi)(c − di))/(c² + d²)  ((c,d) ≠ (0,0))"],
+                    ["Forma trigonometrica", "z = r(cos θ + i sen θ),  r = |z|,  θ = arg(z)"],
+                    ["Formula di De Moivre", "[r(cos θ + i sen θ)]ⁿ = rⁿ(cos nθ + i sen nθ)"],
+                    ["Radici n-esime", "zₖ = ⁿ√r [cos((θ + 2kπ)/n) + i sen((θ + 2kπ)/n)],  k = 0,…,n−1"],
+                    ["Equazione di secondo grado in ℂ", "x = (−b ± √Δ)/(2a),  Δ = b² − 4ac;  se Δ < 0: √Δ = i√(−Δ)"]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Algebra lineare",
+        "sezioni": [
+            {
+                "titolo": "Vettori e matrici",
+                "formule": [
+                    ["Somma e prodotto per scalare", "(u₁,…,uₙ) + (v₁,…,vₙ) = (u₁+v₁,…,uₙ+vₙ);  λu = (λu₁,…,λuₙ)"],
+                    ["Prodotto scalare", "u·v = Σᵢ uᵢvᵢ;  u·v = |u||v| cos θ"],
+                    ["Norma e distanza", "|u| = √(u·u);  d(u,v) = |u − v|"],
+                    ["Prodotto vettoriale in ℝ³", "u×v = (u₂v₃−u₃v₂, u₃v₁−u₁v₃, u₁v₂−u₂v₁)"],
+                    ["Prodotto di matrici", "(AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ"],
+                    ["Determinante 2×2", "det([[a,b],[c,d]]) = ad − bc"],
+                    ["Determinante 3×3", "det A = a(ei−fh) − b(di−fg) + c(dh−eg),  A = [[a,b,c],[d,e,f],[g,h,i]]"],
+                    ["Matrice inversa 2×2", "A⁻¹ = (1/(ad−bc))[[d,−b],[−c,a]],  ad−bc ≠ 0"],
+                    ["Matrice inversa generale", "A⁻¹ = adj(A)/det(A),  det(A) ≠ 0"],
+                    ["Sistema lineare in forma matriciale", "Ax = b;  se det(A) ≠ 0,  x = A⁻¹b"]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Trigonometria avanzata",
+        "sezioni": [
+            {
+                "titolo": "Formule di bisezione",
+                "formule": [
+                    ["Tangente della metà dell’angolo", "tg(x/2) = sen x/(1 + cos x) = (1 − cos x)/sen x"],
+                    ["Seno e coseno della metà (segno)", "sen(x/2) = ±√((1−cos x)/2);  cos(x/2) = ±√((1+cos x)/2), segno secondo il quadrante"]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Integrazione e serie",
+        "sezioni": [
+            {
+                "titolo": "Integrali complementari",
+                "formule": [
+                    ["Arctangente generalizzata", "∫ dx/(x² + a²) = (1/a) arctg(x/a) + C  (a > 0)"],
+                    ["Logaritmo di a² − x²", "∫ dx/(a² − x²) = (1/(2a)) ln|(a+x)/(a−x)| + C  (a > 0)"],
+                    ["Esponenziale composto", "∫eᵃˣ dx = eᵃˣ/a + C  (a ≠ 0)"],
+                    ["Seno composto", "∫sen(ax) dx = −cos(ax)/a + C  (a ≠ 0)"],
+                    ["Coseno composto", "∫cos(ax) dx = sen(ax)/a + C  (a ≠ 0)"]
+                ]
+            },
+            {
+                "titolo": "Sostituzione negli integrali definiti",
+                "formule": [
+                    ["Cambio di variabile", "u = g(x):  ∫ₐᵇ f(g(x))g′(x) dx = ∫[g(a),g(b)] f(u) du"]
+                ]
+            },
+            {
+                "titolo": "Criteri per le serie",
+                "formule": [
+                    ["Criterio del rapporto", "L = lim |aₙ₊₁/aₙ|:  L < 1 converge assolutamente;  L > 1 diverge;  L = 1 inconcludente"],
+                    ["Criterio integrale", "Se f è positiva e decrescente:  Σₙ₌₁∞ f(n) e ∫₁∞ f(x)dx hanno lo stesso carattere"],
+                    ["Serie armonica generalizzata", "Σₙ₌₁∞ 1/nᵖ converge per p > 1; diverge per p ≤ 1"]
+                ]
+            }
+        ]
+    },
+    {
+        "titolo": "Statistica",
+        "sezioni": [
+            {
+                "titolo": "Distribuzioni e indici",
+                "formule": [
+                    ["Uniforme discreta", "P(X = xᵢ) = 1/n;  E[X] = (1/n)Σxᵢ"],
+                    ["Uniforme continua U(a,b)", "f(x) = 1/(b−a) per a ≤ x ≤ b;  E[X] = (a+b)/2;  Var(X) = (b−a)²/12"],
+                    ["Geometrica G(p)", "P(X = k) = (1−p)ᵏ⁻¹p,  k ≥ 1;  E[X] = 1/p;  Var(X) = (1−p)/p²"],
+                    ["Normale N(μ,σ²)", "f(x) = (1/(σ√(2π)))e^(−(x−μ)²/(2σ²));  Z = (X−μ)/σ"],
+                    ["Mediana", "Dati ordinati: mediana = x₍ₙ₊₁₎/₂ se n è dispari;  (xₙ/₂ + xₙ/₂₊₁)/2 se n è pari"],
+                    ["Varianza campionaria", "s² = (1/(n−1))Σᵢ(xᵢ−x̄)²"],
+                    ["Deviazione standard", "σ = √Var(X);  s = √s²"],
+                    ["Media e varianza della binomiale", "X ~ Bin(n,p):  E[X] = np;  Var(X) = np(1−p)"]
+                ]
+            }
+        ]
+    }
+]

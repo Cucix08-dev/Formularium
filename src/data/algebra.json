@@ -76,7 +76,14 @@
                     ],
                     [
                         "Discriminante e radici",
-                        "Δ > 0 due radici, Δ = 0 una doppia, Δ < 0 nessuna reale"
+                        {
+                            "intestazioni": ["Discriminante", "Radici reali"],
+                            "righe": [
+                                ["Δ > 0", "Due distinte: x₁ ≠ x₂"],
+                                ["Δ = 0", "Una doppia: x₁ = x₂"],
+                                ["Δ < 0", "Nessuna"]
+                            ]
+                        }
                     ],
                     [
                         "Disequazione di 2° grado",
@@ -109,6 +116,37 @@
                     [
                         "Equazione biquadratica",
                         "ax⁴ + bx² + c = 0,  si pone t = x²"
+                    ],
+                    [
+                        "Regola dei segni del prodotto",
+                        "(+)·(+) = (+);  (−)·(−) = (+);  (+)·(−) = (−)"
+                    ],
+                    [
+                        "Fattore lineare",
+                        "ax + b = a(x − x₀),  x₀ = −b/a;  il segno cambia in x₀  (a ≠ 0)"
+                    ],
+                    [
+                        "Molteplicità degli zeri",
+                        "(x − a)ᵐ cambia segno in a se m è dispari; non cambia se m è pari"
+                    ],
+                    [
+                        "Regola dei segni del quoziente",
+                        "segno(P(x)/Q(x)) = segno(P(x))·segno(Q(x)),  Q(x) ≠ 0"
+                    ],
+                    [
+                        "Tabella dei segni di (x−a)(x−b), a < b",
+                        {
+                            "intestazioni": ["x", "(−∞, a)", "a", "(a, b)", "b", "(b, +∞)"],
+                            "righe": [
+                                ["x − a", "−", "0", "+", "+", "+"],
+                                ["x − b", "−", "−", "−", "0", "+"],
+                                ["(x−a)(x−b)", "+", "0", "−", "0", "+"]
+                            ]
+                        }
+                    ],
+                    [
+                        "Dominio e punti critici",
+                        "Nel quoziente gli zeri del denominatore sono esclusi; separare la retta reale con tutti gli zeri e i poli"
                     ]
                 ]
             }

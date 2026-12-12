@@ -33,6 +33,19 @@ function renderUnita(unita, chiave, query) {
                 </span>
             );
         }
+        if (u.tipo === "radice") {
+            return (
+                <span key={k} className="radice">
+                    {u.indice.length > 0 && (
+                        <span className="radice-indice">{renderUnita(u.indice, k + "i", query)}</span>
+                    )}
+                    <span className="radice-segno" aria-hidden="true">
+                        √
+                    </span>
+                    <span className="radice-contenuto">{renderUnita(u.interno, k + "r", query)}</span>
+                </span>
+            );
+        }
         if (u.tipo === "testo" && u.valore.includes("_")) {
             const pos = u.valore.indexOf("_");
             return (

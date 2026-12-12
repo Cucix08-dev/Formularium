@@ -7,7 +7,7 @@ const radice = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dirDati = join(radice, "src", "data");
 const dirPubblica = join(radice, "public");
 
-const ordine = ["base", "algebra", "geometria", "trigonometria", "analisi"];
+const ordine = ["base", "algebra", "geometria", "trigonometria", "analisi", "complementi"];
 const file = readdirSync(dirDati)
     .filter((f) => f.endsWith(".json"))
     .sort((a, b) => {
@@ -23,6 +23,13 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const anc = (ci, si) => `c${ci}s${si}`;
 
 function formulaHtml(formula) {
+    if (formula && !Array.isArray(formula) && typeof formula === "object") {
+        const intestazioni = formula.intestazioni.map((c) => `<th scope="col">${esc(c)}</th>`).join("");
+        const righe = formula.righe.map((riga) => `<tr>${riga.map((c, i) =>
+            i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`
+        ).join("")}</tr>`).join("");
+        return `<table class="tabella-formula"><thead><tr>${intestazioni}</tr></thead><tbody>${righe}</tbody></table>`;
+    }
     if (Array.isArray(formula)) {
         return `<ol>${formula.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
     }

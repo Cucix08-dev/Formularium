@@ -56,7 +56,11 @@ for (const nome of file) {
                 const okStringa = stringaPiena(formulaF);
                 const okElenco =
                     Array.isArray(formulaF) && formulaF.length > 0 && formulaF.every(stringaPiena);
-                if (!okStringa && !okElenco) {
+                const okTabella = formulaF && typeof formulaF === "object" && !Array.isArray(formulaF) &&
+                    Array.isArray(formulaF.intestazioni) && formulaF.intestazioni.every(stringaPiena) &&
+                    Array.isArray(formulaF.righe) && formulaF.righe.length > 0 &&
+                    formulaF.righe.every((riga) => Array.isArray(riga) && riga.length === formulaF.intestazioni.length && riga.every(stringaPiena));
+                if (!okStringa && !okElenco && !okTabella) {
                     errore(`${d3}: la formula deve essere una stringa o un elenco non vuoto`);
                 }
                 formule++;

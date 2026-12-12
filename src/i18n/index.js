@@ -50,7 +50,11 @@ function traduciValore(valore, lingua) {
     if (lingua === "it") return valore;
     const t = TESTI[lingua];
     const uno = (v) => t.espressioni[v] ?? normalizzaFunzioni(v, lingua);
-    return Array.isArray(valore) ? valore.map(uno) : uno(valore);
+    if (Array.isArray(valore)) return valore.map((v) => traduciValore(v, lingua));
+    if (valore && typeof valore === "object") {
+        return Object.fromEntries(Object.entries(valore).map(([k, v]) => [k, traduciValore(v, lingua)]));
+    }
+    return uno(valore);
 }
 
 export function localizza(libro, lingua) {

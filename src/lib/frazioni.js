@@ -30,6 +30,11 @@ function isModificatore(c) {
     return false;
 }
 
+function èIndiceRadice(c) {
+    const n = c.codePointAt(0);
+    return n === 0x207f || (n >= 0x1d2c && n <= 0x1d6a);
+}
+
 function nomeFunzione(v) {
     let i = 0;
     while (i < v.length && /[A-Za-z]/.test(v[i])) i++;
@@ -124,6 +129,48 @@ function tokenizza(str) {
                     i = k;
                 }
             }
+        } else if (c === "√") {
+            const precedente = unita[unita.length - 1];
+            let indice = [];
+            if (precedente && precedente.tipo === "testo") {
+                const caratteri = Array.from(precedente.valore);
+                const ultimo = caratteri[caratteri.length - 1];
+                if (ultimo && èIndiceRadice(ultimo)) {
+                    indice = [{ tipo: "testo", valore: ultimo }];
+                    caratteri.pop();
+                    if (caratteri.length) precedente.valore = caratteri.join("");
+                    else unita.pop();
+                }
+            }
+            const inizio = i + 1;
+            if (inizio < str.length && isApertura(str[inizio])) {
+                const chiude = CHIUSURE[str[inizio]];
+                const fine = trovaChiusura(str, inizio, str[inizio], chiude);
+                const interno = processa(tokenizza(str.slice(inizio + 1, fine)));
+                unita.push({ tipo: "radice", indice, interno });
+                i = fine + 1;
+            } else {
+                let fine = inizio;
+                while (
+                    fine < str.length &&
+                    !isSpazio(str[fine]) &&
+                    !isApertura(str[fine]) &&
+                    !isChiusura(str[fine]) &&
+                    str[fine] !== "|" &&
+                    str[fine] !== "√" &&
+                    !isOperatore(str[fine])
+                ) {
+                    fine++;
+                }
+                if (fine === inizio) {
+                    unita.push({ tipo: "testo", valore: "√" });
+                    i++;
+                } else {
+                    const interno = processa(tokenizza(str.slice(inizio, fine)));
+                    unita.push({ tipo: "radice", indice, interno });
+                    i = fine;
+                }
+            }
         } else if (isSpazio(c)) {
             let j = i;
             while (j < str.length && isSpazio(str[j])) j++;
@@ -143,6 +190,7 @@ function tokenizza(str) {
                 !isApertura(str[j]) &&
                 !isChiusura(str[j]) &&
                 str[j] !== "|" &&
+                str[j] !== "√" &&
                 !isOperatore(str[j])
             ) {
                 j++;
@@ -158,7 +206,7 @@ function raccogliAdiacenti(unita, inizio) {
     let fine = inizio;
     while (fine < unita.length) {
         const u = unita[fine];
-        if (u.tipo === "testo" || u.tipo === "gruppo" || u.tipo === "apice") {
+        if (u.tipo === "testo" || u.tipo === "gruppo" || u.tipo === "apice" || u.tipo === "radice") {
             fine++;
             continue;
         }
@@ -170,7 +218,8 @@ function raccogliAdiacenti(unita, inizio) {
 function raccogliDestra(unita, inizio) {
     if (inizio >= unita.length) return inizio;
     const primo = unita[inizio];
-    if (primo.tipo !== "testo" && primo.tipo !== "gruppo" && primo.tipo !== "apice") return inizio;
+    if (primo.tipo !== "testo" && primo.tipo !== "gruppo" && primo.tipo !== "apice" && primo.tipo !== "radice")
+        return inizio;
     let fine = raccogliAdiacenti(unita, inizio);
     if (fine === inizio + 1 && primo.tipo === "testo" && èFunzioneBase(primo.valore)) {
         let q = fine;
@@ -189,7 +238,7 @@ function raccogliSinistra(unita, fine) {
     let p = fine - 1;
     if (p < 0) return fine;
     const u = unita[p];
-    if (u.tipo !== "testo" && u.tipo !== "gruppo" && u.tipo !== "apice") return fine;
+    if (u.tipo !== "testo" && u.tipo !== "gruppo" && u.tipo !== "apice" && u.tipo !== "radice") return fine;
     let inizio = p;
     while (inizio > 0) {
         const prev = inizio - 1;
@@ -214,7 +263,7 @@ function raccogliSinistra(unita, fine) {
             }
             break;
         }
-        if (pu.tipo === "testo" || pu.tipo === "gruppo" || pu.tipo === "apice") {
+        if (pu.tipo === "testo" || pu.tipo === "gruppo" || pu.tipo === "apice" || pu.tipo === "radice") {
             inizio = prev;
             continue;
         }

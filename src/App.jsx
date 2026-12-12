@@ -4,15 +4,17 @@ import Indice from "./components/Indice.jsx";
 import Capitolo from "./components/Capitolo.jsx";
 import Formule from "./components/Formule.jsx";
 import Stampa from "./components/Stampa.jsx";
+import EsportaPdf from "./components/EsportaPdf.jsx";
 import base from "./data/base.json";
 import algebra from "./data/algebra.json";
 import geometria from "./data/geometria.json";
 import trigonometria from "./data/trigonometria.json";
 import analisi from "./data/analisi.json";
+import complementi from "./data/complementi.json";
 import { pulisci } from "./lib/dati.js";
 import { CHIAVE_LINGUA, TESTI, linguaIniziale, localizza } from "./i18n/index.js";
 
-const capitoliBase = [...base, ...algebra, ...geometria, ...trigonometria, ...analisi];
+const capitoliBase = [...base, ...algebra, ...geometria, ...trigonometria, ...analisi, ...complementi];
 const NUMERO_PAGINE = capitoliBase.reduce((n, c) => n + c.sezioni.length, 0);
 
 function costruisciModello(lingua) {
@@ -76,6 +78,10 @@ export default function App() {
     const [preferiti, setPreferiti] = useState(caricaPreferiti);
     const [soloPreferiti, setSoloPreferiti] = useState(false);
     const [lingua, setLingua] = useState(linguaIniziale);
+    const [pdfAperto, setPdfAperto] = useState(false);
+    const [pagineSelezionate, setPagineSelezionate] = useState(() => new Set(Array.from({ length: NUMERO_PAGINE }, (_, i) => i)));
+    const [pdfSoloPreferiti, setPdfSoloPreferiti] = useState(false);
+    const [titoloPdf, setTitoloPdf] = useState(null);
 
     const { libro, pagine, struttura, mappaFormule } = useMemo(() => costruisciModello(lingua), [lingua]);
     const testi = TESTI[lingua];
@@ -280,6 +286,7 @@ export default function App() {
                 testi={testi.ui}
                 lingua={lingua}
                 setLingua={setLingua}
+                apriPdf={() => setPdfAperto(true)}
             />
             <div className={carica ? "libro carica" : "libro"}>
                 <Indice
@@ -381,7 +388,33 @@ export default function App() {
                 <span>Formularium · MIT</span>
                 <a href={testi.statico}>{testi.ui.versioneTestuale}</a>
             </footer>
-            <Stampa libro={libro} />
+            <Stampa
+                pagine={pagine.map((p, i) => ({ ...p, numero: i + 1 })).filter((_, i) => pagineSelezionate.has(i))}
+                soloPreferiti={pdfSoloPreferiti}
+                gruppiPreferiti={gruppiPreferiti}
+                titoloPdf={titoloPdf ?? testi.ui.pdfTitoloPredefinito}
+            />
+            {pdfAperto && <EsportaPdf
+                pagine={pagine.map((p, i) => ({ ...p, numero: i + 1 }))}
+                selezionate={pagineSelezionate}
+                impostaSelezionate={setPagineSelezionate}
+                soloPreferiti={pdfSoloPreferiti}
+                impostaSoloPreferiti={setPdfSoloPreferiti}
+                preferitiDisponibili={preferiti.size > 0}
+                titoloPdf={titoloPdf ?? testi.ui.pdfTitoloPredefinito}
+                impostaTitoloPdf={setTitoloPdf}
+                chiudi={() => setPdfAperto(false)}
+                stampa={() => {
+                    const titoloOriginale = document.title;
+                    document.title = pdfSoloPreferiti ? (titoloPdf ?? testi.ui.pdfTitoloPredefinito).trim() : "Formularium";
+                    setPdfAperto(false);
+                    window.requestAnimationFrame(() => {
+                        window.print();
+                        document.title = titoloOriginale;
+                    });
+                }}
+                testi={testi.ui}
+            />}
         </>
     );
 }
