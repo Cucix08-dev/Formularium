@@ -4,7 +4,7 @@ coverage/
 .vite/
 
 # generato da scripts/genera-statico.mjs
-public/contenuto.html
+public/contenuto*.html
 
 # sistema
 .DS_Store

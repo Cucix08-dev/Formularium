@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
-export default function Indice({ struttura, pagina, totale, vai, aperto, chiudi }) {
+export default function Indice({ struttura, pagina, totale, vai, aperto, chiudi, testi }) {
     const ref = useRef(null);
 
     useEffect(() => {
@@ -34,12 +34,12 @@ export default function Indice({ struttura, pagina, totale, vai, aperto, chiudi 
     }, [aperto]);
 
     return (
-        <aside ref={ref} className={aperto ? "indice aperto" : "indice"} aria-label="Indice dei capitoli">
+        <aside ref={ref} className={aperto ? "indice aperto" : "indice"} aria-label={testi.indiceLabel}>
             <div className="indice-interno">
                 <div className="indice-testa">
-                    <h2>Indice</h2>
-                    <span>{totale} pagine</span>
-                    <button type="button" className="chiudi-indice" onClick={chiudi} aria-label="Chiudi indice">
+                    <h2>{testi.indice}</h2>
+                    <span>{testi.pagine(totale)}</span>
+                    <button type="button" className="chiudi-indice" onClick={chiudi} aria-label={testi.chiudiIndice}>
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <line x1="5" y1="5" x2="19" y2="19" />
                             <line x1="19" y1="5" x2="5" y2="19" />
@@ -50,7 +50,11 @@ export default function Indice({ struttura, pagina, totale, vai, aperto, chiudi 
                     {struttura.map((c, i) => {
                         const attivo = pagina >= c.inizio && pagina < c.inizio + c.sezioni.length;
                         return (
-                            <div key={c.titolo} className={attivo ? "capitolo attivo" : "capitolo"} style={{ animationDelay: `${i * 45}ms` }}>
+                            <div
+                                key={c.titolo}
+                                className={attivo ? "capitolo attivo" : "capitolo"}
+                                style={{ animationDelay: `${i * 45}ms` }}
+                            >
                                 <button
                                     className="capitolo-titolo"
                                     onClick={() => vai(c.inizio)}

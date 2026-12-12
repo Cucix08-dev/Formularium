@@ -22,7 +22,7 @@ function copiaTesto(testo) {
     return Promise.resolve();
 }
 
-export default function Formule({ formule, capitolo, sezione, query = "", preferiti, togglePreferito }) {
+export default function Formule({ formule, capitolo, sezione, query = "", preferiti, togglePreferito, testi }) {
     const [copiato, setCopiato] = useState(null);
     const timer = useRef(null);
 
@@ -38,8 +38,8 @@ export default function Formule({ formule, capitolo, sezione, query = "", prefer
 
     return (
         <dl>
-            {formule.map(([nome, formula]) => {
-                const id = idFormula(capitolo, sezione, nome);
+            {formule.map(([nome, formula, idForzato]) => {
+                const id = idForzato ?? idFormula(capitolo, sezione, nome);
                 const attivo = preferiti ? preferiti.has(id) : false;
                 const testo = testoFormula(formula);
                 return (
@@ -62,9 +62,9 @@ export default function Formule({ formule, capitolo, sezione, query = "", prefer
                                     type="button"
                                     className="azione"
                                     onClick={() => copia(id, testo)}
-                                    aria-label={`Copia la formula ${nome}`}
+                                    aria-label={testi.copiaAria(nome)}
                                 >
-                                    {copiato === id ? "Copiata" : "Copia"}
+                                    {copiato === id ? testi.copiata : testi.copia}
                                 </button>
                                 {togglePreferito && (
                                     <button
@@ -73,9 +73,11 @@ export default function Formule({ formule, capitolo, sezione, query = "", prefer
                                         onClick={() => togglePreferito(id)}
                                         aria-pressed={attivo}
                                         aria-label={
-                                            attivo ? `Rimuovi ${nome} dai preferiti` : `Aggiungi ${nome} ai preferiti`
+                                            attivo
+                                                ? testi.rimuoviPreferitoAria(nome)
+                                                : testi.aggiungiPreferitoAria(nome)
                                         }
-                                        title={attivo ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                        title={attivo ? testi.rimuoviPreferito : testi.aggiungiPreferito}
                                     >
                                         {attivo ? "★" : "☆"}
                                     </button>

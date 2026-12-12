@@ -114,6 +114,18 @@ header strong {
     font-size: .7rem;
     font-weight: 700;
 }
+.selettore-lingua {
+    height: 2.4rem;
+    padding: 0 .4rem;
+    border-radius: 8px;
+    font-size: .85rem;
+    background: var(--carta);
+    color: inherit;
+    cursor: pointer;
+}
+.selettore-lingua:hover {
+    background: var(--fondo);
+}
 input, button {
     font: inherit;
     color: inherit;

@@ -23,8 +23,9 @@ npm test           # test del parser (Vitest)
 npm run validate   # validazione dei file dati
 ```
 
-`predev`/`prebuild` generano `public/contenuto.html`, una versione statica e indicizzabile di tutto
-il formulario (utile per SEO / crawler e come fallback senza JavaScript).
+`predev`/`prebuild` generano `public/contenuto.html`, `public/contenuto-en.html` e
+`public/contenuto-ja.html`: versioni statiche e indicizzabili del formulario in italiano, inglese e
+giapponese (utili per SEO / crawler e come fallback senza JavaScript).
 
 ## Struttura
 
@@ -32,13 +33,14 @@ il formulario (utile per SEO / crawler e come fallback senza JavaScript).
 src/
   App.jsx                 stato applicazione, routing su hash, ricerca, preferiti
   components/
-    Header.jsx            ricerca, tema, preferiti
+    Header.jsx            ricerca, tema, preferiti, selettore lingua
     Indice.jsx            indice di navigazione (con focus trap su mobile)
     Capitolo.jsx          sezione con elenco di formule
     Formule.jsx           lista, copia e preferiti per formula
     Formula.jsx           rendering tipografico delle formule
     Stampa.jsx            contenuto completo per la stampa/PDF
   data/                   contenuti (base, algebra, geometria, trigonometria, analisi)
+  i18n/                   testi e traduzioni (it, en, ja), normalizzazione funzioni
   lib/
     frazioni.js           parser delle formule
     dati.js               helper (id e testo delle formule)
@@ -46,7 +48,7 @@ src/
   styles/                 tema (chiaro/scuro) e layout
 scripts/
   valida-dati.mjs         controllo dello schema dei JSON
-  genera-statico.mjs      genera public/contenuto.html
+  genera-statico.mjs      genera public/contenuto*.html (it, en, ja)
 public/                   favicon, manifest, robots.txt
 ```
 
@@ -68,6 +70,7 @@ Dopo una modifica esegui `npm run validate` (e `npm test` se hai toccato il pars
 - Frecce sinistra/destra per sfogliare; `Esc` chiude indice e ricerca.
 - Ricerca con evidenziazione dei match.
 - Copia formula e preferiti (salvati in `localStorage`).
+- Lingue italiano, inglese e giapponese (selettore nell'header, scelta persistita).
 - Tema chiaro/scuro manuale (persistito) oltre a quello di sistema.
 - Stampa/PDF dell'intero formulario, con contenuto completo ottimizzato per la carta.
 

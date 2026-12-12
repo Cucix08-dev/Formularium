@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LINGUE, TESTI, localizza } from "../src/i18n/index.js";
 
 const radice = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dirDati = join(radice, "src", "data");
@@ -15,14 +16,9 @@ const file = readdirSync(dirDati)
         return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
     });
 
-const libro = file.flatMap((nome) => JSON.parse(readFileSync(join(dirDati, nome), "utf8")));
+const libroBase = file.flatMap((nome) => JSON.parse(readFileSync(join(dirDati, nome), "utf8")));
 
-const esc = (t) =>
-    String(t)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const anc = (ci, si) => `c${ci}s${si}`;
 
@@ -33,18 +29,22 @@ function formulaHtml(formula) {
     return `<span class="f">${esc(formula)}</span>`;
 }
 
-const indiceHtml = libro
-    .map(
-        (cap, ci) => `<li><a href="#c${ci}">${esc(cap.titolo)}</a>
+function generaHtml(lingua, libro) {
+    const t = TESTI[lingua.codice];
+    const totale = libro.reduce((n, c) => n + c.sezioni.reduce((m, s) => m + s.formule.length, 0), 0);
+
+    const indiceHtml = libro
+        .map(
+            (cap, ci) => `<li><a href="#c${ci}">${esc(cap.titolo)}</a>
     <ul>${cap.sezioni
         .map((sez, si) => `<li><a href="#${anc(ci, si)}">${esc(sez.titolo)}</a></li>`)
         .join("")}</ul></li>`,
-    )
-    .join("");
+        )
+        .join("");
 
-const corpoHtml = libro
-    .map(
-        (cap, ci) => `<section>
+    const corpoHtml = libro
+        .map(
+            (cap, ci) => `<section>
     <h2 id="c${ci}">${esc(cap.titolo)}</h2>
     ${cap.sezioni
         .map(
@@ -55,19 +55,23 @@ const corpoHtml = libro
         )
         .join("")}
 </section>`,
-    )
-    .join("\n");
+        )
+        .join("\n");
 
-const totale = libro.reduce((n, c) => n + c.sezioni.reduce((m, s) => m + s.formule.length, 0), 0);
+    const lingueHtml = LINGUE.map((l) =>
+        l.codice === lingua.codice
+            ? `<span>${esc(l.nome)}</span>`
+            : `<a href="./${esc(TESTI[l.codice].statico.replace("./", ""))}">${esc(l.nome)}</a>`,
+    ).join(" · ");
 
-const html = `<!doctype html>
-<html lang="it">
+    return `<!doctype html>
+<html lang="${t.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Formularium - indice completo</title>
-<meta name="description" content="Versione testuale completa del Formularium: ${totale} formule di aritmetica, algebra, geometria, trigonometria e analisi.">
+<title>${esc(t.meta.titolo)}</title>
+<meta name="description" content="${esc(t.meta.descrizione(totale))}">
 <style>
 :root{color-scheme:light;--carta:#fff;--fondo:#e9eef5;--inchiostro:#172033;--blu:#2447a8;--riga:#d5dfef}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--carta:#182030;--fondo:#0e131f;--inchiostro:#e6ebf5;--blu:#93b1ff;--riga:#2a364e}}
@@ -77,6 +81,8 @@ a{color:var(--blu)}
 header,main,footer{max-width:52rem;margin:0 auto;padding:1.5rem clamp(1rem,5vw,2.5rem)}
 header h1{margin:0 0 .3rem;color:var(--blu)}
 header p{margin:0}
+.lingue{margin-top:.6rem;font-size:.85rem;opacity:.8}
+.lingue span{font-weight:700}
 nav{background:var(--carta);border:1px solid var(--riga);border-radius:10px;padding:1rem 1.25rem;margin:1.5rem 0}
 nav ul{margin:.2rem 0 .8rem;padding-left:1.1rem}
 nav ul ul{margin:.2rem 0 .4rem}
@@ -95,17 +101,23 @@ footer{font-size:.85rem;opacity:.7}
 <body>
 <header>
 <h1>Formularium</h1>
-<p>Versione testuale completa (${totale} formule). <a href="./">Apri l'app interattiva</a>.</p>
+<p>${esc(t.meta.intestazione(totale))} <a href="./">${esc(t.meta.apriApp)}</a>.</p>
+<div class="lingue">${lingueHtml}</div>
 </header>
 <main>
-<nav aria-label="Indice"><ul>${indiceHtml}</ul></nav>
+<nav aria-label="${esc(t.ui.indiceLabel)}"><ul>${indiceHtml}</ul></nav>
 ${corpoHtml}
 </main>
-<footer>Formularium - licenza MIT.</footer>
+<footer>${esc(t.meta.licenza)}</footer>
 </body>
 </html>
 `;
+}
 
 mkdirSync(dirPubblica, { recursive: true });
-writeFileSync(join(dirPubblica, "contenuto.html"), html, "utf8");
-console.log(`Generato public/contenuto.html (${totale} formule, ${libro.length} capitoli).`);
+for (const lingua of LINGUE) {
+    const libro = localizza(libroBase, lingua.codice);
+    const html = generaHtml(lingua, libro);
+    writeFileSync(join(dirPubblica, TESTI[lingua.codice].statico.replace("./", "")), html, "utf8");
+}
+console.log(`Generati ${LINGUE.length} file statici (${libroBase.length} capitoli).`);
