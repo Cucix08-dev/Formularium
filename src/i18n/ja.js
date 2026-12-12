@@ -542,6 +542,11 @@ const ja = {
         "Resto di Lagrange": "ラグランジュの剰余項",
     },
     espressioni: {
+        "sen(x/2) = ±√((1−cos x)/2);  cos(x/2) = ±√((1+cos x)/2), segno secondo il quadrante": "sin(x/2) = ±√((1−cos x)/2);  cos(x/2) = ±√((1+cos x)/2), 符号は象限による",
+        "Δ = b² − 4ac:  <0 ellisse, =0 parabola, >0 iperbole": "Δ = b² − 4ac:  <0 楕円、=0 放物線、>0 双曲線",
+        "S = A_base + S_laterale": "S = S底面 + S側面",
+        "V = A_base · h": "V = S底面 · h",
+        "rette parallele tagliate da trasversali ⇒ segmenti proporzionali": "平行線を横切る直線は、比例する線分を切り取る",
         "ax + b = a(x − x₀),  x₀ = −b/a;  il segno cambia in x₀  (a ≠ 0)": "ax + b = a(x − x₀),  x₀ = −b/a;  x₀ で符号が変わる  (a ≠ 0)",
         "segno(P(x)/Q(x)) = segno(P(x))·segno(Q(x)),  Q(x) ≠ 0": "符号(P(x)/Q(x)) = 符号(P(x))·符号(Q(x)),  Q(x) ≠ 0",
         "(x − a)ᵐ cambia segno in a se m è dispari; non cambia se m è pari": "(x − a)ᵐ は m が奇数なら a で符号が変わり、偶数なら変わらない",
