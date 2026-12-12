@@ -55,11 +55,22 @@ function caricaPreferiti() {
 
 function paginaDaHash() {
     if (typeof window === "undefined") return null;
-    const m = window.location.hash.match(/^#p(\d+)$/);
+    const m = window.location.hash.match(/^#p(\d+)(?:-.+)?$/);
     if (!m) return null;
     const i = parseInt(m[1], 10) - 1;
     if (i < 0 || i >= NUMERO_PAGINE) return null;
     return i;
+}
+
+function hashPagina(indice, pagine) {
+    const capitolo = pagine[indice]?.capitolo ?? "capitolo";
+    const slug = capitolo
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
+        .replace(/[^\p{Letter}\p{Number}]+/gu, "-")
+        .replace(/^-|-$/g, "");
+    return `#p${indice + 1}-${slug || "capitolo"}`;
 }
 
 const ridotto = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -137,8 +148,8 @@ export default function App() {
     }, [fase, pagina]);
 
     useEffect(() => {
-        if (!window.location.hash) {
-            window.history.replaceState(null, "", "#p" + (iniziale + 1));
+        if (!window.location.hash || /^#p\d+$/.test(window.location.hash)) {
+            window.history.replaceState(null, "", hashPagina(iniziale, pagine));
         }
         const onHash = () => {
             if (faseRef.current === "uscita") return;
@@ -154,7 +165,7 @@ export default function App() {
         window.addEventListener("hashchange", onHash);
         return () => window.removeEventListener("hashchange", onHash);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [pagine]);
 
     useEffect(() => {
         if (!aperto) return;
@@ -195,8 +206,8 @@ export default function App() {
         if (faseRef.current === "uscita") return;
         const target = Math.max(0, Math.min(NUMERO_PAGINE - 1, i));
         if (target === paginaRef.current) return;
-        window.location.hash = "#p" + (target + 1);
-    }, []);
+        window.location.hash = hashPagina(target, pagine);
+    }, [pagine]);
 
     const mostraPreferiti = useCallback(() => {
         setQuery("");

@@ -83,6 +83,26 @@ header {
 header strong {
     font-size: 1.4rem;
 }
+.marchio {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .45rem;
+}
+.marchio-simbolo {
+    position: relative;
+    top: .03em;
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25em;
+    color: var(--blu);
+    font-size: 1.22em;
+    line-height: 1;
+    animation: marchio-simbolo-appare .32s ease both;
+}
+@keyframes marchio-simbolo-appare {
+    from { opacity: 0; transform: translateY(-.15em) scale(.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .header-destra {
     display: flex;
     align-items: center;
@@ -691,6 +711,9 @@ button:disabled {
     .menu-lingue .lingua {
         animation: none !important;
     }
+    .marchio-simbolo {
+        animation: none !important;
+    }
     .freccia {
         transition: none !important;
     }
@@ -783,7 +806,7 @@ sup, sub {
 }
 .radice-indice {
     align-self: flex-start;
-    font-size: .62em;
+    font-size: .76em;
     line-height: 1;
     margin-top: .12em;
     margin-right: -.14em;
@@ -958,6 +981,10 @@ mark {
     stroke-linecap: round;
 }
 @media (max-width: 760px) {
+    body {
+        font-size: 16px;
+        line-height: 1.68;
+    }
     html, body, #root {
         height: auto;
     }
@@ -1042,9 +1069,16 @@ mark {
         overflow: visible;
         padding: 0;
     }
+    .pagina > h1 {
+        font-size: 1.8rem;
+    }
     dl div {
         grid-template-columns: 1fr;
         gap: 0;
+        padding: .62rem 0;
+    }
+    dd {
+        font-size: 1.06rem;
     }
 }
 @media print {

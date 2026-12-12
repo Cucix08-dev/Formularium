@@ -12,6 +12,7 @@ export default function Header({ query, setQuery, apriIndice, soloPreferiti, tog
     const [tema, setTema] = useState(temaIniziale);
     const [strumentiAperti, setStrumentiAperti] = useState(false);
     const [lingueAperte, setLingueAperte] = useState(false);
+    const [simbolo, setSimbolo] = useState(0);
     const strumentiRef = useRef(null);
     const linguaRef = useRef(null);
     const bottoneLingua = useRef(null);
@@ -20,6 +21,12 @@ export default function Header({ query, setQuery, apriIndice, soloPreferiti, tog
         document.documentElement.dataset.theme = tema;
         try { localStorage.setItem("formularium-tema", tema); } catch { /* localStorage non disponibile */ }
     }, [tema]);
+
+    useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+        const timer = window.setInterval(() => setSimbolo((corrente) => 1 - corrente), 2400);
+        return () => window.clearInterval(timer);
+    }, []);
 
     useEffect(() => {
         if (!strumentiAperti) return undefined;
@@ -37,7 +44,10 @@ export default function Header({ query, setQuery, apriIndice, soloPreferiti, tog
                 <button className="menu" onClick={apriIndice} aria-label={testi.apriIndice}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
                 </button>
-                <strong>Formularium</strong>
+                <strong className="marchio">
+                    <span key={simbolo} className="marchio-simbolo" aria-hidden="true">{simbolo === 0 ? "∑" : "∫"}</span>
+                    Formularium
+                </strong>
             </div>
             <label className="ricerca">
                 <svg className="icona-ricerca" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>
