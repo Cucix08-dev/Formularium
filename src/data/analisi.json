@@ -20,6 +20,18 @@
                     [
                         "Geometrica, somma dei primi n termini",
                         "Sₙ = a₁(1−qⁿ)/(1−q), q ≠ 1"
+                    ],
+                    [
+                        "Geometrica, serie infinita",
+                        "S = a₁/(1 − q)  (|q| < 1)"
+                    ],
+                    [
+                        "Aritmetica, monotonia",
+                        "d > 0 crescente, d < 0 decrescente, d = 0 costante"
+                    ],
+                    [
+                        "Geometrica, monotonia",
+                        "|q| < 1 → 0;  q > 1 → +∞;  q < −1 oscillante"
                     ]
                 ]
             },
@@ -28,7 +40,7 @@
                 "formule": [
                     [
                         "Seno",
-                        "lim x→0  sin x / x = 1"
+                        "lim x→0  sen x / x = 1"
                     ],
                     [
                         "Coseno",
@@ -45,6 +57,54 @@
                     [
                         "Esponenziale",
                         "lim x→0  (eˣ−1)/x = 1"
+                    ],
+                    [
+                        "Algebra dei limiti (somma)",
+                        "lim(f ± g) = lim f ± lim g"
+                    ],
+                    [
+                        "Algebra dei limiti (prodotto)",
+                        "lim(f·g) = lim f · lim g"
+                    ],
+                    [
+                        "Algebra dei limiti (quoziente)",
+                        "lim(f/g) = lim(f) / lim(g)  (lim g ≠ 0)"
+                    ],
+                    [
+                        "Forme indeterminate",
+                        "∞ − ∞,  0·∞,  ∞/∞,  0/0,  1^∞,  0⁰,  ∞⁰"
+                    ],
+                    [
+                        "Numero e (forma equivalente)",
+                        "lim x→0 (1 + x)^(1/x) = e"
+                    ],
+                    [
+                        "Esponenziale generico",
+                        "lim x→0 (aˣ − 1)/x = ln a"
+                    ],
+                    [
+                        "Potenza generalizzata",
+                        "lim x→0 ((1+x)ᵅ − 1)/x = α"
+                    ],
+                    [
+                        "Teorema del confronto",
+                        "g ≤ f ≤ h,  lim g = lim h = L ⇒ lim f = L"
+                    ],
+                    [
+                        "Limiti laterali",
+                        "lim x→x₀⁻ f(x),  lim x→x₀⁺ f(x)"
+                    ],
+                    [
+                        "Asintoto verticale",
+                        "lim x→x₀ f(x) = ∞ ⇒ x = x₀"
+                    ],
+                    [
+                        "Asintoto orizzontale",
+                        "lim x→∞ f(x) = L ⇒ y = L"
+                    ],
+                    [
+                        "Asintoto obliquo",
+                        "m = lim(f(x)/x),  q = lim (f(x) − mx)"
                     ]
                 ]
             },
@@ -62,6 +122,22 @@
                     [
                         "Weierstrass",
                         "f continua su [a,b] ⇒ ammette massimo e minimo"
+                    ],
+                    [
+                        "Discontinuità di prima specie",
+                        "lim⁻ ≠ lim⁺, entrambi finiti"
+                    ],
+                    [
+                        "Discontinuità di seconda specie",
+                        "almeno un limite laterale infinito o non esiste"
+                    ],
+                    [
+                        "Discontinuità eliminabile (terza specie)",
+                        "lim esiste finito ma ≠ f(x₀)"
+                    ],
+                    [
+                        "Teorema dei valori intermedi",
+                        "f continua su [a,b] ⇒ assume tutti i valori tra f(a) e f(b)"
                     ]
                 ]
             }
@@ -115,31 +191,31 @@
                     ],
                     [
                         "Seno",
-                        "D sin x = cos x"
+                        "D sen x = cos x"
                     ],
                     [
                         "Coseno",
-                        "D cos x = −sin x"
+                        "D cos x = −sen x"
                     ],
                     [
                         "Tangente",
-                        "D tan x = 1/cos²x = 1 + tan²x"
+                        "D tg x = 1/cos²x = 1 + tg²x"
                     ],
                     [
                         "Cotangente",
-                        "D cot x = −1/sin²x = −(1 + cot²x)"
+                        "D cotg x = −1/sen²x = −(1 + cotg²x)"
                     ],
                     [
                         "Secante",
-                        "D sec x = sec x tan x"
+                        "D sec x = sec x tg x"
                     ],
                     [
                         "Cosecante",
-                        "D csc x = −csc x cot x"
+                        "D cosec x = −cosec x cotg x"
                     ],
                     [
                         "Arcoseno",
-                        "D arcsin x = 1/√(1−x²)"
+                        "D arcsen x = 1/√(1−x²)"
                     ],
                     [
                         "Arcocoseno",
@@ -147,23 +223,35 @@
                     ],
                     [
                         "Arcotangente",
-                        "D arctan x = 1/(1+x²)"
+                        "D arctg x = 1/(1+x²)"
                     ],
                     [
                         "Arcocotangente",
-                        "D arccot x = −1/(1+x²)"
+                        "D arccotg x = −1/(1+x²)"
                     ],
                     [
                         "Seno iperbolico",
-                        "D sinh x = cosh x"
+                        "D senh x = cosh x"
                     ],
                     [
                         "Coseno iperbolico",
-                        "D cosh x = sinh x"
+                        "D cosh x = senh x"
                     ],
                     [
                         "Tangente iperbolica",
-                        "D tanh x = 1/cosh²x"
+                        "D tgh x = 1/cosh²x"
+                    ],
+                    [
+                        "Seno iperbolico inverso",
+                        "D senh⁻¹ x = 1/√(x² + 1)"
+                    ],
+                    [
+                        "Coseno iperbolico inverso",
+                        "D cosh⁻¹ x = 1/√(x² − 1)  (x > 1)"
+                    ],
+                    [
+                        "Tangente iperbolica inversa",
+                        "D tgh⁻¹ x = 1/(1 − x²)  (|x| < 1)"
                     ]
                 ]
             },
@@ -205,6 +293,54 @@
                     [
                         "De l’Hôpital",
                         "per 0/0 o ∞/∞: lim f/g = lim f′/g′, se quest’ultimo esiste (g′ ≠ 0)"
+                    ],
+                    [
+                        "Rolle",
+                        "f continua [a,b], derivabile (a,b), f(a)=f(b) ⇒ ∃c: f′(c)=0"
+                    ],
+                    [
+                        "Cauchy",
+                        "(f(b)−f(a))/(g(b)−g(a)) = f′(c)/g′(c)"
+                    ],
+                    [
+                        "Fermat",
+                        "massimo o minimo interno con derivata esistente ⇒ f′(c) = 0"
+                    ],
+                    [
+                        "Monotonia",
+                        "f′ ≥ 0 ⇒ crescente;  f′ ≤ 0 ⇒ decrescente"
+                    ],
+                    [
+                        "Concavità",
+                        "f″ > 0 ⇒ convessa;  f″ < 0 ⇒ concava"
+                    ],
+                    [
+                        "Flesso",
+                        "f″ cambia segno in x₀ ⇒ flesso"
+                    ],
+                    [
+                        "Retta tangente",
+                        "y = f(x₀) + f′(x₀)(x − x₀)"
+                    ],
+                    [
+                        "Retta normale",
+                        "y = f(x₀) − (1/f′(x₀))(x − x₀)"
+                    ],
+                    [
+                        "Differenziale",
+                        "dy = f′(x) dx"
+                    ],
+                    [
+                        "Derivata logaritmica",
+                        "D ln|f(x)| = f′(x)/f(x)"
+                    ],
+                    [
+                        "Derivata seconda",
+                        "f″ = D(Df)"
+                    ],
+                    [
+                        "Derivazione parametrica",
+                        "dy/dx = (dy/dt)/(dx/dt)"
                     ]
                 ]
             }
@@ -230,19 +366,67 @@
                     ],
                     [
                         "Integrale del seno",
-                        "∫sin x dx = −cos x + c"
+                        "∫sen x dx = −cos x + c"
                     ],
                     [
                         "Integrale del coseno",
-                        "∫cos x dx = sin x + c"
+                        "∫cos x dx = sen x + c"
                     ],
                     [
                         "Arcotangente",
-                        "∫dx/(1+x²) = arctan x + c"
+                        "∫dx/(1+x²) = arctg x + c"
                     ],
                     [
                         "Arcoseno",
-                        "∫dx/√(1−x²) = arcsin x + c"
+                        "∫dx/√(1−x²) = arcsen x + c"
+                    ],
+                    [
+                        "Esponenziale generico",
+                        "∫aˣ dx = aˣ/ln a + c"
+                    ],
+                    [
+                        "Logaritmo",
+                        "∫ln x dx = x ln x − x + c"
+                    ],
+                    [
+                        "Tangente",
+                        "∫tg x dx = −ln|cos x| + c"
+                    ],
+                    [
+                        "Cotangente",
+                        "∫cotg x dx = ln|sen x| + c"
+                    ],
+                    [
+                        "Secante al quadrato",
+                        "∫sec²x dx = tg x + c"
+                    ],
+                    [
+                        "Cosecante al quadrato",
+                        "∫cosec²x dx = −cotg x + c"
+                    ],
+                    [
+                        "Arcotangente generalizzato",
+                        "∫dx/(a² + x²) = (1/a) arctg(x/a) + c"
+                    ],
+                    [
+                        "Arcoseno generalizzato",
+                        "∫dx/√(a² − x²) = arcsen(x/a) + c"
+                    ],
+                    [
+                        "Logaritmo di x² − a²",
+                        "∫dx/(x² − a²) = (1/2a) ln|(x − a)/(x + a)| + c"
+                    ],
+                    [
+                        "Seno iperbolico",
+                        "∫senh x dx = cosh x + c"
+                    ],
+                    [
+                        "Coseno iperbolico",
+                        "∫cosh x dx = senh x + c"
+                    ],
+                    [
+                        "Radice di x² ± a²",
+                        "∫dx/√(x² ± a²) = ln|x + √(x² ± a²)| + c"
                     ]
                 ]
             },
@@ -264,6 +448,46 @@
                     [
                         "Media integrale",
                         "f(c) = (1/(b−a)) ∫ₐᵇ f(x) dx  (f continua)"
+                    ],
+                    [
+                        "Fratti semplici",
+                        "∫P(x)/Q(x) dx,  Q scomposto in fattori lineari e quadratici"
+                    ],
+                    [
+                        "Sostituzione trigonometrica",
+                        "√(a² − x²) ⇒ x = a sen t;  √(a² + x²) ⇒ x = a tg t"
+                    ],
+                    [
+                        "Linearità dell'integrale definito",
+                        "∫ₐᵇ(αf + βg) = α∫ₐᵇf + β∫ₐᵇg"
+                    ],
+                    [
+                        "Additività",
+                        "∫ₐᵇ f = ∫ₐᶜ f + ∫ᶜᵇ f"
+                    ],
+                    [
+                        "Cambio di segno",
+                        "∫ₐᵇ f = −∫ᵇₐ f"
+                    ],
+                    [
+                        "Area tra due curve",
+                        "A = ∫ₐᵇ |f(x) − g(x)| dx"
+                    ],
+                    [
+                        "Volume di rotazione (dischi)",
+                        "V = π∫ₐᵇ f(x)² dx"
+                    ],
+                    [
+                        "Volume di rotazione (gusci)",
+                        "V = 2π∫ₐᵇ x·f(x) dx"
+                    ],
+                    [
+                        "Integrale improprio",
+                        "∫ₐ^∞ f(x) dx = lim t→∞ ∫ₐᵗ f(x) dx"
+                    ],
+                    [
+                        "Lunghezza d'arco",
+                        "L = ∫ₐᵇ √(1 + f′(x)²) dx"
                     ]
                 ]
             }
@@ -290,6 +514,34 @@
                     [
                         "Leibniz",
                         "Σ(−1)ⁿbₙ converge se bₙ decresce a 0"
+                    ],
+                    [
+                        "Condizione necessaria",
+                        "Σaₙ converge ⇒ aₙ → 0"
+                    ],
+                    [
+                        "Serie telescopica",
+                        "Σ(bₙ − bₙ₊₁) = b₁ − lim bₙ"
+                    ],
+                    [
+                        "Criterio del confronto",
+                        "0 ≤ aₙ ≤ bₙ;  Σbₙ converge ⇒ Σaₙ converge"
+                    ],
+                    [
+                        "Confronto asintotico",
+                        "aₙ ~ bₙ ⇒ stesso comportamento"
+                    ],
+                    [
+                        "Criterio della radice",
+                        "ⁿ√aₙ → L:  L < 1 converge, L > 1 diverge"
+                    ],
+                    [
+                        "Convergenza assoluta",
+                        "Σ|aₙ| converge ⇒ Σaₙ converge"
+                    ],
+                    [
+                        "Serie di Mengoli",
+                        "Σ 1/(n(n+1)) = 1"
                     ]
                 ]
             },
@@ -302,7 +554,7 @@
                     ],
                     [
                         "Seno",
-                        "sin x = x − x³/6 + x⁵/120 + o(x⁶)"
+                        "sen x = x − x³/6 + x⁵/120 + o(x⁶)"
                     ],
                     [
                         "Coseno",
@@ -315,6 +567,38 @@
                     [
                         "Binomiale",
                         "(1+x)ᵅ = 1 + αx + α(α−1)x²/2 + o(x²)"
+                    ],
+                    [
+                        "Taylor centrato in x₀",
+                        "f(x) = Σ f⁽ⁿ⁾(x₀)/n!·(x − x₀)ⁿ + Rₙ"
+                    ],
+                    [
+                        "Resto di Peano",
+                        "Rₙ = o((x − x₀)ⁿ)"
+                    ],
+                    [
+                        "Resto di Lagrange",
+                        "Rₙ = f⁽ⁿ⁺¹⁾(ξ)/(n+1)!·(x − x₀)ⁿ⁺¹"
+                    ],
+                    [
+                        "Arcotangente",
+                        "arctg x = x − x³/3 + x⁵/5 − …  (|x| ≤ 1)"
+                    ],
+                    [
+                        "Arcoseno",
+                        "arcsen x = x + x³/6 + 3x⁵/40 + …"
+                    ],
+                    [
+                        "Tangente",
+                        "tg x = x + x³/3 + 2x⁵/15 + …"
+                    ],
+                    [
+                        "Seno iperbolico",
+                        "senh x = x + x³/6 + x⁵/120 + …"
+                    ],
+                    [
+                        "Coseno iperbolico",
+                        "cosh x = 1 + x²/2 + x⁴/24 + …"
                     ]
                 ]
             }

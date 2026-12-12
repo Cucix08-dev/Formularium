@@ -80,6 +80,18 @@
                     [
                         "360°",
                         "2π"
+                    ],
+                    [
+                        "Lunghezza d'arco",
+                        "l = rα  (α in radianti)"
+                    ],
+                    [
+                        "Area del settore circolare",
+                        "A = (1/2) r²α  (α in radianti)"
+                    ],
+                    [
+                        "Velocità angolare",
+                        "ω = Δα/Δt"
                     ]
                 ]
             }
@@ -93,7 +105,7 @@
                 "formule": [
                     [
                         "Seno 30°",
-                        "sin = 1/2"
+                        "sen = 1/2"
                     ],
                     [
                         "Coseno 30°",
@@ -101,19 +113,19 @@
                     ],
                     [
                         "Tangente 30°",
-                        "tan = √3/3"
+                        "tg = √3/3"
                     ],
                     [
                         "Seno e coseno 45°",
-                        "sin = cos = √2/2"
+                        "sen = cos = √2/2"
                     ],
                     [
                         "Tangente 45°",
-                        "tan = 1"
+                        "tg = 1"
                     ],
                     [
                         "Seno 60°",
-                        "sin = √3/2"
+                        "sen = √3/2"
                     ],
                     [
                         "Coseno 60°",
@@ -121,7 +133,67 @@
                     ],
                     [
                         "Tangente 60°",
-                        "tan = √3"
+                        "tg = √3"
+                    ],
+                    [
+                        "Seno 0°",
+                        "sen 0° = 0"
+                    ],
+                    [
+                        "Coseno 0°",
+                        "cos 0° = 1"
+                    ],
+                    [
+                        "Tangente 0°",
+                        "tg 0° = 0"
+                    ],
+                    [
+                        "Seno 90°",
+                        "sen 90° = 1"
+                    ],
+                    [
+                        "Coseno 90°",
+                        "cos 90° = 0"
+                    ],
+                    [
+                        "Seno 180°",
+                        "sen 180° = 0"
+                    ],
+                    [
+                        "Coseno 180°",
+                        "cos 180° = −1"
+                    ],
+                    [
+                        "Seno 270°",
+                        "sen 270° = −1"
+                    ],
+                    [
+                        "Coseno 270°",
+                        "cos 270° = 0"
+                    ],
+                    [
+                        "Seno 120°",
+                        "sen 120° = √3/2"
+                    ],
+                    [
+                        "Coseno 120°",
+                        "cos 120° = −1/2"
+                    ],
+                    [
+                        "Seno 135°",
+                        "sen 135° = √2/2"
+                    ],
+                    [
+                        "Coseno 135°",
+                        "cos 135° = −√2/2"
+                    ],
+                    [
+                        "Seno 150°",
+                        "sen 150° = 1/2"
+                    ],
+                    [
+                        "Coseno 150°",
+                        "cos 150° = −√3/2"
                     ]
                 ]
             },
@@ -130,11 +202,11 @@
                 "formule": [
                     [
                         "Circonferenza unitaria",
-                        "P(cos α, sin α)"
+                        "P(cos α, sen α)"
                     ],
                     [
                         "Seno",
-                        "sin α = y"
+                        "sen α = y"
                     ],
                     [
                         "Coseno",
@@ -142,11 +214,11 @@
                     ],
                     [
                         "Tangente",
-                        "tan α = sin α / cos α  (cos α ≠ 0)"
+                        "tg α = sen α / cos α  (cos α ≠ 0)"
                     ],
                     [
                         "Periodicità del seno",
-                        "sin(α+2π) = sin α"
+                        "sen(α+2π) = sen α"
                     ],
                     [
                         "Periodicità del coseno",
@@ -154,27 +226,27 @@
                     ],
                     [
                         "Periodicità della tangente",
-                        "tan(α+π) = tan α"
+                        "tg(α+π) = tg α"
                     ],
                     [
                         "I quadrante",
-                        "+ + +  (sin, cos, tan)"
+                        "+ + +  (sen, cos, tg)"
                     ],
                     [
                         "II quadrante",
-                        "+ − −  (sin, cos, tan)"
+                        "+ − −  (sen, cos, tg)"
                     ],
                     [
                         "III quadrante",
-                        "− − +  (sin, cos, tan)"
+                        "− − +  (sen, cos, tg)"
                     ],
                     [
                         "IV quadrante",
-                        "− + −  (sin, cos, tan)"
+                        "− + −  (sen, cos, tg)"
                     ],
                     [
                         "Seno (π−α)",
-                        "sin(π−α) = sin α"
+                        "sen(π−α) = sen α"
                     ],
                     [
                         "Coseno (π−α)",
@@ -182,11 +254,79 @@
                     ],
                     [
                         "Seno (π+α)",
-                        "sin(π+α) = −sin α"
+                        "sen(π+α) = −sen α"
                     ],
                     [
                         "Coseno (π+α)",
                         "cos(π+α) = −cos α"
+                    ],
+                    [
+                        "Seno (dispari)",
+                        "sen(−α) = −sen α"
+                    ],
+                    [
+                        "Coseno (pari)",
+                        "cos(−α) = cos α"
+                    ],
+                    [
+                        "Tangente (dispari)",
+                        "tg(−α) = −tg α"
+                    ],
+                    [
+                        "Seno (π/2 − α)",
+                        "sen(π/2 − α) = cos α"
+                    ],
+                    [
+                        "Coseno (π/2 − α)",
+                        "cos(π/2 − α) = sen α"
+                    ],
+                    [
+                        "Seno (π/2 + α)",
+                        "sen(π/2 + α) = cos α"
+                    ],
+                    [
+                        "Coseno (π/2 + α)",
+                        "cos(π/2 + α) = −sen α"
+                    ],
+                    [
+                        "Seno (2π − α)",
+                        "sen(2π − α) = −sen α"
+                    ],
+                    [
+                        "Coseno (2π − α)",
+                        "cos(2π − α) = cos α"
+                    ],
+                    [
+                        "Tangente (π + α)",
+                        "tg(π + α) = tg α"
+                    ],
+                    [
+                        "Tangente (π − α)",
+                        "tg(π − α) = −tg α"
+                    ],
+                    [
+                        "Cotangente",
+                        "cotg α = cos α / sen α"
+                    ],
+                    [
+                        "Secante",
+                        "sec α = 1 / cos α"
+                    ],
+                    [
+                        "Cosecante",
+                        "cosec α = 1 / sen α"
+                    ],
+                    [
+                        "Identità della secante",
+                        "1 + tg²α = sec²α"
+                    ],
+                    [
+                        "Identità della cosecante",
+                        "1 + cotg²α = cosec²α"
+                    ],
+                    [
+                        "Dominio della tangente",
+                        "α ≠ π/2 + kπ"
                     ]
                 ]
             },
@@ -195,35 +335,111 @@
                 "formule": [
                     [
                         "Fondamentale",
-                        "sin²x + cos²x = 1"
+                        "sen²x + cos²x = 1"
                     ],
                     [
                         "Tangente",
-                        "tan x = sin x / cos x"
+                        "tg x = sen x / cos x"
                     ],
                     [
                         "Somma, seno",
-                        "sin(a±b) = sin a cos b ± cos a sin b"
+                        "sen(a±b) = sen a cos b ± cos a sen b"
                     ],
                     [
                         "Somma, coseno",
-                        "cos(a±b) = cos a cos b ∓ sin a sin b"
+                        "cos(a±b) = cos a cos b ∓ sen a sen b"
                     ],
                     [
                         "Duplicazione, seno",
-                        "sin 2x = 2 sin x cos x"
+                        "sen 2x = 2 sen x cos x"
                     ],
                     [
                         "Duplicazione, coseno",
-                        "cos 2x = cos²x − sin²x"
+                        "cos 2x = cos²x − sen²x"
                     ],
                     [
                         "Bisezione, seno",
-                        "sin²(x/2) = (1−cos x)/2"
+                        "sen²(x/2) = (1−cos x)/2"
                     ],
                     [
                         "Bisezione, coseno",
                         "cos²(x/2) = (1+cos x)/2"
+                    ],
+                    [
+                        "Tangente della somma",
+                        "tg(a ± b) = (tg a ± tg b)/(1 ∓ tg a·tg b)"
+                    ],
+                    [
+                        "Duplicazione, tangente",
+                        "tg 2x = 2 tg x/(1 − tg²x)"
+                    ],
+                    [
+                        "Triplicazione, seno",
+                        "sen 3x = 3 sen x − 4 sen³x"
+                    ],
+                    [
+                        "Triplicazione, coseno",
+                        "cos 3x = 4 cos³x − 3 cos x"
+                    ],
+                    [
+                        "Formula parametrica (t = tan(x/2))",
+                        "sen x = 2t/(1+t²),  cos x = (1−t²)/(1+t²)"
+                    ],
+                    [
+                        "Prostaferesi, sin p + sin q",
+                        "sen p + sen q = 2 sen((p+q)/2)·cos((p−q)/2)"
+                    ],
+                    [
+                        "Prostaferesi, sin p − sin q",
+                        "sen p − sen q = 2 cos((p+q)/2)·sen((p−q)/2)"
+                    ],
+                    [
+                        "Prostaferesi, cos p + cos q",
+                        "cos p + cos q = 2 cos((p+q)/2)·cos((p−q)/2)"
+                    ],
+                    [
+                        "Prostaferesi, cos p − cos q",
+                        "cos p − cos q = −2 sen((p+q)/2)·sen((p−q)/2)"
+                    ],
+                    [
+                        "Werner, sin·cos",
+                        "sen a·cos b = (1/2)[sen(a+b) + sen(a−b)]"
+                    ],
+                    [
+                        "Werner, sin·sin",
+                        "sen a·sen b = (1/2)[cos(a−b) − cos(a+b)]"
+                    ],
+                    [
+                        "Werner, cos·cos",
+                        "cos a·cos b = (1/2)[cos(a−b) + cos(a+b)]"
+                    ],
+                    [
+                        "Linearizzazione, seno²",
+                        "sen²x = (1 − cos 2x)/2"
+                    ],
+                    [
+                        "Linearizzazione, coseno²",
+                        "cos²x = (1 + cos 2x)/2"
+                    ],
+                    [
+                        "Equazione sin x = a",
+                        "x = arcsen a + 2kπ  ∨  x = π − arcsen a + 2kπ  (|a| ≤ 1)"
+                    ],
+                    [
+                        "Equazione cos x = a",
+                        "x = ±arccos a + 2kπ  (|a| ≤ 1)"
+                    ],
+                    [
+                        "Equazione tan x = a",
+                        "x = arctg a + kπ"
+                    ],
+                    [
+                        "Disequazione sin x ≥ 0",
+                        "2kπ ≤ x ≤ π + 2kπ"
+                    ],
+                    [
+                        "Disequazione cos x ≥ 0",
+                        "−π/2 + 2kπ ≤ x ≤ π/2 + 2kπ"
                     ]
                 ]
             },
@@ -232,7 +448,7 @@
                 "formule": [
                     [
                         "Teorema dei seni",
-                        "a/sin α = b/sin β = c/sin γ = 2R"
+                        "a/sen α = b/sen β = c/sen γ = 2R"
                     ],
                     [
                         "Teorema del coseno",
@@ -240,7 +456,23 @@
                     ],
                     [
                         "Area",
-                        "A = (1/2) ab sin γ"
+                        "A = (1/2) ab sen γ"
+                    ],
+                    [
+                        "Teorema della tangente (Nepero)",
+                        "(a − b)/(a + b) = tg((α−β)/2)/tg((α+β)/2)"
+                    ],
+                    [
+                        "Raggio circoscritto",
+                        "R = a/(2 sen α)"
+                    ],
+                    [
+                        "Raggio inscritto",
+                        "r = A/p  (p semiperimetro)"
+                    ],
+                    [
+                        "Semiperimetro",
+                        "p = (a + b + c)/2"
                     ]
                 ]
             }

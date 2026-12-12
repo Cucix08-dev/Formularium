@@ -32,6 +32,66 @@
                     [
                         "Area del cerchio",
                         "A = πr²"
+                    ],
+                    [
+                        "Rettangolo",
+                        "A = bh"
+                    ],
+                    [
+                        "Quadrato",
+                        "A = l²"
+                    ],
+                    [
+                        "Parallelogramma",
+                        "A = bh"
+                    ],
+                    [
+                        "Arco di circonferenza",
+                        "l = rα  (α in radianti)"
+                    ],
+                    [
+                        "Settore circolare",
+                        "A = (1/2) r²α  (α in radianti)"
+                    ],
+                    [
+                        "Corona circolare",
+                        "A = π(R² − r²)"
+                    ],
+                    [
+                        "Poligono regolare",
+                        "A = (P · a)/2  (a apotema)"
+                    ],
+                    [
+                        "Somma angoli interni",
+                        "S = (n − 2)·180°"
+                    ],
+                    [
+                        "Teorema di Talete",
+                        "rette parallele tagliate da trasversali ⇒ segmenti proporzionali"
+                    ],
+                    [
+                        "Similitudine, rapporto aree",
+                        "A′/A = k²"
+                    ],
+                    [
+                        "Teorema della mediana",
+                        "m_a = (1/2)√(2b² + 2c² − a²)"
+                    ],
+                    [
+                        "Teorema della bisettrice",
+                        "BD/DC = AB/AC"
+                    ],
+                    [
+                        "Altezza di un triangolo",
+                        "h_a = 2A/a"
+                    ],
+                    [
+                        "1° teorema di Euclide",
+                        "b² = a·p  (p proiezione di b sull'ipotenusa)"
+                    ],
+                    [
+                        "2° teorema di Euclide",
+                        "h² = p·q"
                     ]
                 ]
             },
@@ -69,6 +129,46 @@
                     [
                         "Sfera, superficie",
                         "S = 4πr²"
+                    ],
+                    [
+                        "Cubo",
+                        "V = l³,  S = 6l²"
+                    ],
+                    [
+                        "Prisma",
+                        "V = A_base · h"
+                    ],
+                    [
+                        "Superficie totale cilindro",
+                        "S = 2πr² + 2πrh"
+                    ],
+                    [
+                        "Superficie totale cono",
+                        "S = πr² + πra"
+                    ],
+                    [
+                        "Superficie totale piramide",
+                        "S = A_base + S_laterale"
+                    ],
+                    [
+                        "Tronco di cono, volume",
+                        "V = (πh/3)(R² + Rr + r²)"
+                    ],
+                    [
+                        "Tronco di piramide, volume",
+                        "V = (h/3)(A₁ + √(A₁A₂) + A₂)"
+                    ],
+                    [
+                        "Calotta sferica",
+                        "S = 2πrh"
+                    ],
+                    [
+                        "Settore sferico, volume",
+                        "V = (2/3)πr²h"
+                    ],
+                    [
+                        "Rapporto volumi simili",
+                        "V′/V = k³"
                     ]
                 ]
             }
@@ -103,6 +203,38 @@
                     [
                         "Distanza punto-retta",
                         "d = |ax₀+by₀+c| / √(a²+b²)"
+                    ],
+                    [
+                        "Retta per due punti",
+                        "(y − y₁)/(x − x₁) = (y₂ − y₁)/(x₂ − x₁)"
+                    ],
+                    [
+                        "Forma implicita della retta",
+                        "ax + by + c = 0"
+                    ],
+                    [
+                        "Parallelismo",
+                        "m = m′"
+                    ],
+                    [
+                        "Forma segmentaria",
+                        "x/p + y/q = 1"
+                    ],
+                    [
+                        "Intersezione di rette",
+                        "soluzione del sistema a₁x+b₁y+c₁=0,  a₂x+b₂y+c₂=0"
+                    ],
+                    [
+                        "Angolo tra rette",
+                        "tg θ = |(m₂ − m₁)/(1 + m₁m₂)|"
+                    ],
+                    [
+                        "Baricentro",
+                        "G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)"
+                    ],
+                    [
+                        "Distanza tra rette parallele",
+                        "d = |c₁ − c₂| / √(a² + b²)"
                     ]
                 ]
             },
@@ -128,6 +260,58 @@
                     [
                         "Asintoti",
                         "y = ±(b/a)x"
+                    ],
+                    [
+                        "Circonferenza, forma generale",
+                        "x² + y² + ax + by + c = 0,  centro(−a/2, −b/2)"
+                    ],
+                    [
+                        "Raggio della circonferenza",
+                        "r = √(a²/4 + b²/4 − c)"
+                    ],
+                    [
+                        "Parabola",
+                        "y = ax² + bx + c  (a ≠ 0)"
+                    ],
+                    [
+                        "Parabola, asse",
+                        "x = −b/(2a)"
+                    ],
+                    [
+                        "Parabola, fuoco",
+                        "F = (−b/2a, (1 − Δ)/(4a))"
+                    ],
+                    [
+                        "Parabola, direttrice",
+                        "y = −(Δ + 1)/(4a)"
+                    ],
+                    [
+                        "Ellisse, fuochi",
+                        "c = √(a² − b²),  F(±c, 0)"
+                    ],
+                    [
+                        "Ellisse, eccentricità",
+                        "e = c/a  (0 ≤ e < 1)"
+                    ],
+                    [
+                        "Iperbole, fuochi",
+                        "c = √(a² + b²),  F(±c, 0)"
+                    ],
+                    [
+                        "Iperbole, eccentricità",
+                        "e = c/a  (e > 1)"
+                    ],
+                    [
+                        "Iperbole equilatera",
+                        "x² − y² = a²,  asintoti y = ±x"
+                    ],
+                    [
+                        "Classificazione delle coniche",
+                        "Δ = b² − 4ac:  <0 ellisse, =0 parabola, >0 iperbole"
+                    ],
+                    [
+                        "Tangente a una conica",
+                        "F_x(x₀,y₀)(x − x₀) + F_y(x₀,y₀)(y − y₀) = 0"
                     ]
                 ]
             }

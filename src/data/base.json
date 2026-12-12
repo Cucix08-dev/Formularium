@@ -24,6 +24,39 @@
                     [
                         "Distributiva",
                         "a(b + c) = ab + ac"
+                    ],
+                    [
+                        "Ordine delle operazioni",
+                        "1) parentesi  2) potenze e radici  3) × ÷  4) + −"
+                    ]
+                ]
+            },
+            {
+                "titolo": "Frazioni e numeri",
+                "formule": [
+                    [
+                        "Frazioni equivalenti",
+                        "a/b = (a·k)/(b·k)  (k ≠ 0)"
+                    ],
+                    [
+                        "Somma di frazioni",
+                        "a/b + c/d = (ad + bc)/(bd)"
+                    ],
+                    [
+                        "Prodotto di frazioni",
+                        "(a/b)·(c/d) = ac/(bd)"
+                    ],
+                    [
+                        "Quoziente di frazioni",
+                        "(a/b) : (c/d) = ad/(bc)"
+                    ],
+                    [
+                        "Valore assoluto",
+                        "|x| = x se x ≥ 0,  −x se x < 0"
+                    ],
+                    [
+                        "Notazione scientifica",
+                        "N = a · 10ⁿ  con 1 ≤ |a| < 10"
                     ]
                 ]
             },
@@ -70,6 +103,30 @@
                     [
                         "Percentuale",
                         "p% di N = N · p/100"
+                    ],
+                    [
+                        "Criterio di divisibilità per 2",
+                        "2 | n ⇔ n è pari"
+                    ],
+                    [
+                        "Criterio di divisibilità per 3",
+                        "3 | n ⇔ 3 | (somma delle cifre)"
+                    ],
+                    [
+                        "Criterio di divisibilità per 5",
+                        "5 | n ⇔ n termina con 0 o 5"
+                    ],
+                    [
+                        "Criterio di divisibilità per 9",
+                        "9 | n ⇔ 9 | (somma delle cifre)"
+                    ],
+                    [
+                        "Fattorizzazione prima",
+                        "n = p₁^α₁ · p₂^α₂ · … · pₖ^αₖ"
+                    ],
+                    [
+                        "Numero di divisori",
+                        "d(n) = (α₁+1)(α₂+1)…(αₖ+1)"
                     ]
                 ]
             }
@@ -96,6 +153,34 @@
                     [
                         "Insieme delle parti",
                         "|P(A)| = 2ⁿ  se |A| = n"
+                    ],
+                    [
+                        "Unione",
+                        "A ∪ B = {x : x ∈ A ∨ x ∈ B}"
+                    ],
+                    [
+                        "Intersezione",
+                        "A ∩ B = {x : x ∈ A ∧ x ∈ B}"
+                    ],
+                    [
+                        "Differenza",
+                        "A \\ B = {x : x ∈ A ∧ x ∉ B}"
+                    ],
+                    [
+                        "Complementare",
+                        "Aᶜ = {x ∈ U : x ∉ A}"
+                    ],
+                    [
+                        "Prodotto cartesiano",
+                        "A × B = {(a, b) : a ∈ A, b ∈ B}"
+                    ],
+                    [
+                        "Sottoinsieme",
+                        "A ⊆ B ⇔ (x ∈ A ⇒ x ∈ B)"
+                    ],
+                    [
+                        "Insieme vuoto",
+                        "∅ ⊆ A  per ogni insieme A"
                     ]
                 ]
             },
@@ -113,6 +198,26 @@
                     [
                         "Negazione dei quantificatori",
                         "¬∀x P(x) ≡ ∃x ¬P(x)"
+                    ],
+                    [
+                        "Negazione dell'esistenziale",
+                        "¬∃x P(x) ≡ ∀x ¬P(x)"
+                    ],
+                    [
+                        "Doppia negazione",
+                        "¬(¬p) ≡ p"
+                    ],
+                    [
+                        "De Morgan (logica, congiunzione)",
+                        "¬(p ∧ q) ≡ ¬p ∨ ¬q"
+                    ],
+                    [
+                        "De Morgan (logica, disgiunzione)",
+                        "¬(p ∨ q) ≡ ¬p ∧ ¬q"
+                    ],
+                    [
+                        "Doppia implicazione",
+                        "(p ⇔ q) ≡ (p ⇒ q) ∧ (q ⇒ p)"
                     ]
                 ]
             }

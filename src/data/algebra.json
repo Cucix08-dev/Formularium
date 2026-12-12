@@ -24,6 +24,22 @@
                     [
                         "Quadrato di trinomio",
                         "(a+b+c)² = a²+b²+c²+2ab+2ac+2bc"
+                    ],
+                    [
+                        "Differenza di potenze n-esime",
+                        "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + bⁿ⁻¹)"
+                    ],
+                    [
+                        "Somma di potenze dispari",
+                        "aⁿ + bⁿ = (a + b)(aⁿ⁻¹ − aⁿ⁻²b + … + bⁿ⁻¹)  (n dispari)"
+                    ],
+                    [
+                        "Identità di Sophie Germain",
+                        "a⁴ + 4b⁴ = (a² + 2ab + 2b²)(a² − 2ab + 2b²)"
+                    ],
+                    [
+                        "Cubo di trinomio (identità)",
+                        "a³ + b³ + c³ − 3abc = (a+b+c)(a²+b²+c²−ab−bc−ca)"
                     ]
                 ]
             },
@@ -53,6 +69,46 @@
                     [
                         "Disuguaglianza triangolare",
                         "|a + b| ≤ |a| + |b|"
+                    ],
+                    [
+                        "Formula ridotta (b pari)",
+                        "x = (−b/2 ± √((b/2)² − ac)) / a"
+                    ],
+                    [
+                        "Discriminante e radici",
+                        "Δ > 0 due radici, Δ = 0 una doppia, Δ < 0 nessuna reale"
+                    ],
+                    [
+                        "Disequazione di 2° grado",
+                        "ax²+bx+c > 0 (a>0, Δ>0) ⇔ x < x₁ ∨ x > x₂"
+                    ],
+                    [
+                        "Disequazione fratta",
+                        "N(x)/D(x) > 0 ⇔ N(x)·D(x) > 0"
+                    ],
+                    [
+                        "Valore assoluto (uguaglianza)",
+                        "|x| = k ⇔ x = ±k  (k ≥ 0)"
+                    ],
+                    [
+                        "Valore assoluto (maggiore)",
+                        "|x| > k ⇔ x < −k ∨ x > k  (k > 0)"
+                    ],
+                    [
+                        "Equazione irrazionale",
+                        "√(f(x)) = g(x) ⇔ f(x) = g(x)² ∧ g(x) ≥ 0"
+                    ],
+                    [
+                        "Sistema lineare (Cramer)",
+                        "x = Δx/Δ,  y = Δy/Δ  (Δ ≠ 0)"
+                    ],
+                    [
+                        "Teorema di Ruffini",
+                        "P(x) = (x − a)Q(x) + R,  R = P(a)"
+                    ],
+                    [
+                        "Equazione biquadratica",
+                        "ax⁴ + bx² + c = 0,  si pone t = x²"
                     ]
                 ]
             }
@@ -61,6 +117,35 @@
     {
         "titolo": "Esponenziali e logaritmi",
         "sezioni": [
+            {
+                "titolo": "Esponenziali",
+                "formule": [
+                    [
+                        "Prodotto",
+                        "aˣ · aʸ = aˣ⁺ʸ"
+                    ],
+                    [
+                        "Quoziente",
+                        "aˣ / aʸ = aˣ⁻ʸ  (a ≠ 0)"
+                    ],
+                    [
+                        "Potenza di potenza",
+                        "(aˣ)ʸ = aˣʸ"
+                    ],
+                    [
+                        "Esponente zero",
+                        "a⁰ = 1  (a ≠ 0)"
+                    ],
+                    [
+                        "Monotonia",
+                        "a > 1 crescente;  0 < a < 1 decrescente"
+                    ],
+                    [
+                        "Equazione esponenziale",
+                        "aˣ = b ⇔ x = logₐ b  (b > 0)"
+                    ]
+                ]
+            },
             {
                 "titolo": "Logaritmi",
                 "formule": [
@@ -83,6 +168,50 @@
                     [
                         "Cambio di base",
                         "logₐx = ln x / ln a"
+                    ],
+                    [
+                        "Logaritmo di 1",
+                        "logₐ 1 = 0"
+                    ],
+                    [
+                        "Logaritmo della base",
+                        "logₐ a = 1"
+                    ],
+                    [
+                        "Inverso dell'esponenziale",
+                        "logₐ(aˣ) = x"
+                    ],
+                    [
+                        "Inverso del logaritmo",
+                        "a^(logₐ x) = x  (x > 0)"
+                    ],
+                    [
+                        "Reciproco",
+                        "logₐ(1/x) = −logₐ x"
+                    ],
+                    [
+                        "Radice",
+                        "logₐ(ⁿ√x) = (1/n) logₐ x"
+                    ],
+                    [
+                        "Logaritmo naturale",
+                        "ln x = logₑ x"
+                    ],
+                    [
+                        "Logaritmo decimale",
+                        "log x = log₁₀ x"
+                    ],
+                    [
+                        "Cambio di base (generale)",
+                        "logₐ x = log_b x / log_b a"
+                    ],
+                    [
+                        "Equazione logaritmica",
+                        "logₐ f(x) = b ⇔ f(x) = aᵇ  (f(x) > 0)"
+                    ],
+                    [
+                        "Disequazione logaritmica (a>1)",
+                        "logₐ f(x) > logₐ g(x) ⇔ f(x) > g(x) > 0"
                     ]
                 ]
             }
@@ -109,6 +238,26 @@
                     [
                         "Binomio di Newton",
                         "(a+b)ⁿ = Σₖ₌₀ⁿ C(n,k) aⁿ⁻ᵏ bᵏ"
+                    ],
+                    [
+                        "Permutazioni con ripetizione",
+                        "P = n! / (k₁! k₂! … kₘ!)"
+                    ],
+                    [
+                        "Disposizioni con ripetizione",
+                        "D = nᵏ"
+                    ],
+                    [
+                        "Simmetria dei coefficienti binomiali",
+                        "C(n,k) = C(n, n−k)"
+                    ],
+                    [
+                        "Regola di Pascal",
+                        "C(n,k) = C(n−1,k−1) + C(n−1,k)"
+                    ],
+                    [
+                        "Permutazioni circolari",
+                        "P = (n−1)!"
                     ]
                 ]
             },
@@ -126,6 +275,38 @@
                     [
                         "Bayes",
                         "P(A|B) = P(B|A) P(A) / P(B)"
+                    ],
+                    [
+                        "Definizione classica",
+                        "P(A) = (casi favorevoli) / (casi possibili)"
+                    ],
+                    [
+                        "Evento complementare",
+                        "P(Ā) = 1 − P(A)"
+                    ],
+                    [
+                        "Eventi incompatibili",
+                        "P(A∪B) = P(A) + P(B)  (A∩B = ∅)"
+                    ],
+                    [
+                        "Eventi indipendenti",
+                        "P(A∩B) = P(A)·P(B)"
+                    ],
+                    [
+                        "Probabilità totale",
+                        "P(B) = Σᵢ P(B|Aᵢ)·P(Aᵢ)"
+                    ],
+                    [
+                        "Valore atteso",
+                        "E[X] = Σ xᵢ pᵢ"
+                    ],
+                    [
+                        "Varianza",
+                        "Var(X) = E[X²] − (E[X])²"
+                    ],
+                    [
+                        "Distribuzione binomiale",
+                        "P(X=k) = C(n,k) pᵏ (1−p)ⁿ⁻ᵏ"
                     ]
                 ]
             }

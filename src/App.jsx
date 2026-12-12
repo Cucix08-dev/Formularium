@@ -41,7 +41,7 @@ export default function App() {
 
     useEffect(() => {
         if (!carica) return;
-        const t = setTimeout(() => setCarica(false), 1700);
+        const t = setTimeout(() => setCarica(false), 1900);
         return () => clearTimeout(t);
     }, [carica]);
 
