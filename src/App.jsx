@@ -1,16 +1,17 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "./components/Header.jsx";
 import Indice from "./components/Indice.jsx";
 import Capitolo from "./components/Capitolo.jsx";
 import Formule from "./components/Formule.jsx";
+import Stampa from "./components/Stampa.jsx";
 import base from "./data/base.json";
 import algebra from "./data/algebra.json";
 import geometria from "./data/geometria.json";
 import trigonometria from "./data/trigonometria.json";
 import analisi from "./data/analisi.json";
+import { idFormula, pulisci } from "./lib/dati.js";
 
 const libro = [...base, ...algebra, ...geometria, ...trigonometria, ...analisi];
-const pulisci = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const pagine = [];
 const struttura = libro.map((c) => {
@@ -23,21 +24,68 @@ const struttura = libro.map((c) => {
     return { titolo: c.titolo, inizio, sezioni };
 });
 
+const mappaFormule = new Map();
+libro.forEach((c) =>
+    c.sezioni.forEach((s) =>
+        s.formule.forEach(([nome, formula]) => {
+            const id = idFormula(c.titolo, s.titolo, nome);
+            mappaFormule.set(id, { id, capitolo: c.titolo, sezione: s.titolo, nome, formula });
+        }),
+    ),
+);
+
+const CHIAVE_PREFERITI = "formularium-preferiti";
+
+function caricaPreferiti() {
+    try {
+        const raw = localStorage.getItem(CHIAVE_PREFERITI);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr)) return new Set(arr.filter((x) => typeof x === "string"));
+    } catch {
+        /* localStorage non disponibile o corrotto */
+    }
+    return new Set();
+}
+
+function paginaDaHash() {
+    if (typeof window === "undefined") return null;
+    const m = window.location.hash.match(/^#p(\d+)$/);
+    if (!m) return null;
+    const i = parseInt(m[1], 10) - 1;
+    if (i < 0 || i >= pagine.length) return null;
+    return i;
+}
+
 const ridotto = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DURATA_USCITA = ridotto ? 0 : 340;
 const DURATA_ENTRATA = ridotto ? 0 : 400;
 
 export default function App() {
-    const [pagina, setPagina] = useState(0);
-    const [vista, setVista] = useState(0);
+    const iniziale = paginaDaHash() ?? 0;
+    const [pagina, setPagina] = useState(iniziale);
+    const [vista, setVista] = useState(iniziale);
     const [fase, setFase] = useState("fermo");
     const [direzione, setDirezione] = useState(1);
     const [query, setQuery] = useState("");
     const [aperto, setAperto] = useState(false);
-    const [chiusura, setChiusura] = useState(false);
     const [carica, setCarica] = useState(!ridotto);
-    const paginaRef = useRef(null);
-    const chiusuraRef = useRef(null);
+    const [preferiti, setPreferiti] = useState(caricaPreferiti);
+    const [soloPreferiti, setSoloPreferiti] = useState(false);
+
+    const paginaRef = useRef(iniziale);
+    const faseRef = useRef("fermo");
+    const apertoRef = useRef(false);
+    const paginaEl = useRef(null);
+
+    useEffect(() => {
+        paginaRef.current = pagina;
+    }, [pagina]);
+    useEffect(() => {
+        faseRef.current = fase;
+    }, [fase]);
+    useEffect(() => {
+        apertoRef.current = aperto;
+    }, [aperto]);
 
     useEffect(() => {
         if (!carica) return;
@@ -47,7 +95,7 @@ export default function App() {
 
     useEffect(() => {
         if (fase === "uscita") return;
-        if (paginaRef.current) paginaRef.current.scrollTo(0, 0);
+        if (paginaEl.current) paginaEl.current.scrollTo(0, 0);
         window.scrollTo(0, 0);
     }, [vista, fase]);
 
@@ -65,76 +113,252 @@ export default function App() {
         }
     }, [fase, pagina]);
 
-    useEffect(() => () => clearTimeout(chiusuraRef.current), []);
-
-    const chiudiIndice = () => {
-        setAperto(false);
-        setChiusura(true);
-        clearTimeout(chiusuraRef.current);
-        chiusuraRef.current = setTimeout(() => setChiusura(false), 600);
-    };
-
-    const toggleIndice = () => {
-        if (aperto) {
-            chiudiIndice();
-        } else {
-            clearTimeout(chiusuraRef.current);
-            setChiusura(false);
-            setAperto(true);
+    useEffect(() => {
+        if (!window.location.hash) {
+            window.history.replaceState(null, "", "#p" + (iniziale + 1));
         }
-    };
+        const onHash = () => {
+            if (faseRef.current === "uscita") return;
+            const i = paginaDaHash();
+            if (i === null || i === paginaRef.current) return;
+            setDirezione(i > paginaRef.current ? 1 : -1);
+            setPagina(i);
+            setFase("uscita");
+            setQuery("");
+            setSoloPreferiti(false);
+            setAperto(false);
+        };
+        window.addEventListener("hashchange", onHash);
+        return () => window.removeEventListener("hashchange", onHash);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-    const vai = (i) => {
-        setQuery("");
-        setCarica(false);
-        setAperto(false);
-        if (i === pagina) return;
-        setDirezione(i > pagina ? 1 : -1);
-        setPagina(i);
-        setFase("uscita");
-    };
+    useEffect(() => {
+        if (!aperto) return;
+        const mq = window.matchMedia("(max-width: 760px)");
+        const applica = () => {
+            document.body.style.overflow = mq.matches ? "hidden" : "";
+        };
+        applica();
+        mq.addEventListener("change", applica);
+        return () => {
+            mq.removeEventListener("change", applica);
+            document.body.style.overflow = "";
+        };
+    }, [aperto]);
 
-    const q = pulisci(query.trim());
-    const risultati = libro.flatMap((c, i) =>
-        c.sezioni.map((s) => {
-            const tutta = pulisci(c.titolo + " " + s.titolo).includes(q);
-            const formule = tutta ? s.formule : s.formule.filter((f) => pulisci(f.join(" ")).includes(q));
-            return { ...s, formule, capitolo: i };
-        }).filter((s) => s.formule.length)
+    const chiudiIndice = useCallback(() => setAperto(false), []);
+    const toggleIndice = useCallback(() => setAperto((v) => !v), []);
+
+    const togglePreferito = useCallback(
+        (id) => {
+            setPreferiti((prev) => {
+                const nuovo = new Set(prev);
+                if (nuovo.has(id)) nuovo.delete(id);
+                else nuovo.add(id);
+                try {
+                    localStorage.setItem(CHIAVE_PREFERITI, JSON.stringify([...nuovo]));
+                } catch {
+                    /* ignora */
+                }
+                return nuovo;
+            });
+        },
+        [],
     );
 
+    const vai = useCallback((i) => {
+        setQuery("");
+        setSoloPreferiti(false);
+        setCarica(false);
+        setAperto(false);
+        if (faseRef.current === "uscita") return;
+        const target = Math.max(0, Math.min(pagine.length - 1, i));
+        if (target === paginaRef.current) return;
+        window.location.hash = "#p" + (target + 1);
+    }, []);
+
+    const mostraPreferiti = useCallback(() => {
+        setQuery("");
+        setAperto(false);
+        setCarica(false);
+        setSoloPreferiti((v) => !v);
+    }, []);
+
+    useEffect(() => {
+        const onKey = (e) => {
+            if (e.key === "Escape") {
+                if (apertoRef.current) {
+                    chiudiIndice();
+                    return;
+                }
+                if (query) {
+                    setQuery("");
+                    return;
+                }
+                if (soloPreferiti) {
+                    setSoloPreferiti(false);
+                    return;
+                }
+            }
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                const t = e.target;
+                const tag = t && t.tagName;
+                if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+                if (query || soloPreferiti) return;
+                if (e.key === "ArrowLeft" && paginaRef.current > 0) {
+                    e.preventDefault();
+                    vai(paginaRef.current - 1);
+                } else if (e.key === "ArrowRight" && paginaRef.current < pagine.length - 1) {
+                    e.preventDefault();
+                    vai(paginaRef.current + 1);
+                }
+            }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [query, soloPreferiti, chiudiIndice, vai]);
+
+    const q = pulisci(query.trim());
+    const inRicerca = q.length > 0;
+
+    const risultati = useMemo(() => {
+        if (!q) return [];
+        return libro.flatMap((c, i) =>
+            c.sezioni
+                .map((s) => {
+                    const tutta = pulisci(c.titolo + " " + s.titolo).includes(q);
+                    const formule = tutta ? s.formule : s.formule.filter((f) => pulisci(f.join(" ")).includes(q));
+                    return { ...s, formule, capitoloTitolo: c.titolo, numeroCapitolo: i + 1 };
+                })
+                .filter((s) => s.formule.length),
+        );
+    }, [q]);
+
+    const gruppiPreferiti = useMemo(() => {
+        const gruppi = new Map();
+        for (const f of mappaFormule.values()) {
+            if (!preferiti.has(f.id)) continue;
+            const chiave = f.capitolo + "::" + f.sezione;
+            if (!gruppi.has(chiave)) gruppi.set(chiave, { titolo: f.sezione, capitolo: f.capitolo, formule: [] });
+            gruppi.get(chiave).formule.push([f.nome, f.formula]);
+        }
+        return [...gruppi.values()];
+    }, [preferiti]);
+
     const corrente = pagine[vista];
+    const classeFoglio = inRicerca || soloPreferiti ? "foglio" : "foglio sfogliabile";
 
     return (
         <>
-            <Header query={query} setQuery={setQuery} apriIndice={toggleIndice} />
+            <a className="salta" href="#contenuto">
+                Salta al contenuto
+            </a>
+            <Header
+                query={query}
+                setQuery={setQuery}
+                apriIndice={toggleIndice}
+                soloPreferiti={soloPreferiti}
+                togglePreferiti={mostraPreferiti}
+                numeroPreferiti={preferiti.size}
+            />
             <div className={carica ? "libro carica" : "libro"}>
-                <Indice struttura={struttura} pagina={pagina} totale={pagine.length} vai={vai} aperto={aperto} chiusura={chiusura} />
-                <main className={q ? "foglio" : "foglio sfogliabile"}>
-                    {q ? (
-                        <>
+                <Indice
+                    struttura={struttura}
+                    pagina={pagina}
+                    totale={pagine.length}
+                    vai={vai}
+                    aperto={aperto}
+                    chiudi={chiudiIndice}
+                />
+                <main id="contenuto" className={classeFoglio}>
+                    {inRicerca ? (
+                        <div className="pagina fermo">
                             <h1>Risultati per “{query}”</h1>
-                            {!risultati.length && <p>Nessuna formula trovata. Prova con “derivata” o “triangolo”.</p>}
+                            <p className="conteggio-risultati" role="status">
+                                {risultati.length === 1 ? "1 risultato" : risultati.length + " risultati"}
+                            </p>
+                            {!risultati.length && (
+                                <div className="vuoto">
+                                    <p>Nessuna formula trovata per “{query}”.</p>
+                                    <p>Prova con “derivata”, “triangolo” o “potenze”.</p>
+                                </div>
+                            )}
                             {risultati.map((s) => (
-                                <Capitolo key={s.capitolo + s.titolo} sezioni={[s]} numero={s.capitolo + 1} />
+                                <Capitolo
+                                    key={s.capitoloTitolo + "/" + s.titolo}
+                                    sezioni={[s]}
+                                    capitolo={s.capitoloTitolo}
+                                    numero={s.numeroCapitolo}
+                                    query={q}
+                                    preferiti={preferiti}
+                                    togglePreferito={togglePreferito}
+                                />
                             ))}
-                        </>
+                        </div>
+                    ) : soloPreferiti ? (
+                        <div className="pagina fermo">
+                            <p className="occhiello">Raccolta</p>
+                            <h1>Preferiti</h1>
+                            {gruppiPreferiti.length ? (
+                                gruppiPreferiti.map((g) => (
+                                    <Capitolo
+                                        key={g.capitolo + "/" + g.titolo}
+                                        sezioni={[g]}
+                                        capitolo={g.capitolo}
+                                        query=""
+                                        preferiti={preferiti}
+                                        togglePreferito={togglePreferito}
+                                    />
+                                ))
+                            ) : (
+                                <div className="vuoto">
+                                    <p>Nessun preferito salvato.</p>
+                                    <p>Tocca la stella ☆ accanto a una formula per ritrovarla qui.</p>
+                                </div>
+                            )}
+                        </div>
                     ) : (
                         <>
-                            <div ref={paginaRef} className={`pagina ${fase}`} data-dir={direzione > 0 ? "avanti" : "indietro"}>
+                            <div
+                                ref={paginaEl}
+                                className={`pagina ${fase}`}
+                                data-dir={direzione > 0 ? "avanti" : "indietro"}
+                            >
                                 <p className="occhiello">{corrente.capitolo}</p>
-                                <h1>{vista + 1}. {corrente.titolo}</h1>
-                                <Formule formule={corrente.formule} />
+                                <h1>
+                                    {vista + 1}. {corrente.titolo}
+                                </h1>
+                                <Formule
+                                    formule={corrente.formule}
+                                    capitolo={corrente.capitolo}
+                                    sezione={corrente.titolo}
+                                    query=""
+                                    preferiti={preferiti}
+                                    togglePreferito={togglePreferito}
+                                />
                             </div>
-                            <nav className="sfoglia">
-                                <button disabled={pagina === 0} onClick={() => vai(pagina - 1)}>Precedente</button>
-                                <span>{pagina + 1} / {pagine.length}</span>
-                                <button disabled={pagina === pagine.length - 1} onClick={() => vai(pagina + 1)}>Successivo</button>
+                            <nav className="sfoglia" aria-label="Navigazione pagine">
+                                <button disabled={pagina === 0} onClick={() => vai(pagina - 1)}>
+                                    Precedente
+                                </button>
+                                <span>
+                                    {pagina + 1} / {pagine.length}
+                                </span>
+                                <button disabled={pagina === pagine.length - 1} onClick={() => vai(pagina + 1)}>
+                                    Successivo
+                                </button>
                             </nav>
                         </>
                     )}
                 </main>
             </div>
+            {aperto && <div className="indice-overlay" onClick={chiudiIndice} aria-hidden="true" />}
+            <footer className="piede">
+                <span>Formularium · MIT</span>
+                <a href="./contenuto.html">Versione testuale</a>
+            </footer>
+            <Stampa libro={libro} />
         </>
     );
 }

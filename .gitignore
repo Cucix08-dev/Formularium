@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+
+# generato da scripts/genera-statico.mjs
+public/contenuto.html
+
+# sistema
+.DS_Store
+Thumbs.db
+*.local
+*.log
+npm-debug.log*

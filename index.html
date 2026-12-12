@@ -4,8 +4,27 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="light dark">
-        <title>Formularium</title>
-        <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+        <title>Formularium — formulario di matematica</title>
+        <meta name="description" content="Formulario di matematica consultabile: aritmetica, algebra, geometria, trigonometria e analisi. Ricerca istantanea e formule tipografiche.">
+        <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+        <link rel="manifest" href="./manifest.webmanifest">
+        <meta name="theme-color" content="#2447a8">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="it_IT">
+        <meta property="og:title" content="Formularium">
+        <meta property="og:description" content="Formulario di matematica: aritmetica, algebra, geometria, trigonometria e analisi.">
+        <meta property="og:image" content="./favicon.svg">
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="Formularium">
+        <meta name="twitter:description" content="Formulario di matematica: aritmetica, algebra, geometria, trigonometria e analisi.">
+        <script>
+            try {
+                var tema = localStorage.getItem("formularium-tema");
+                if (tema === "light" || tema === "dark") {
+                    document.documentElement.dataset.theme = tema;
+                }
+            } catch (e) {}
+        </script>
     </head>
     <body>
         <div id="root"></div>

@@ -27,7 +27,12 @@
                     ],
                     [
                         "Ordine delle operazioni",
-                        "1) parentesi  2) potenze e radici  3) × ÷  4) + −"
+                        [
+                            "parentesi",
+                            "potenze e radici",
+                            "× ÷",
+                            "+ −"
+                        ]
                     ]
                 ]
             },

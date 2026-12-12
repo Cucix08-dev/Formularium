@@ -6,8 +6,16 @@
     --blu: #2447a8;
     --riga: #d5dfef;
 }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --carta: #182030;
+    --fondo: #0e131f;
+    --inchiostro: #e6ebf5;
+    --blu: #93b1ff;
+    --riga: #2a364e;
+}
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
         color-scheme: dark;
         --carta: #182030;
         --fondo: #0e131f;

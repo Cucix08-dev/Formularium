@@ -1,14 +1,15 @@
 import React, { useMemo } from "react";
 import { analizza } from "../lib/frazioni.js";
+import { evidenzia } from "../lib/evidenzia.jsx";
 
-function renderUnita(unita, chiave) {
+function renderUnita(unita, chiave, query) {
     return unita.map((u, i) => {
         const k = chiave + "-" + i;
         if (u.tipo === "gruppo") {
             return (
                 <React.Fragment key={k}>
                     {u.apre}
-                    {renderUnita(u.interno, k)}
+                    {renderUnita(u.interno, k, query)}
                     {u.chiude}
                 </React.Fragment>
             );
@@ -16,19 +17,19 @@ function renderUnita(unita, chiave) {
         if (u.tipo === "frazione") {
             return (
                 <span key={k} className="frazione">
-                    <span className="frazione-sopra">{renderUnita(u.num, k + "n")}</span>
-                    <span className="frazione-sotto">{renderUnita(u.den, k + "d")}</span>
+                    <span className="frazione-sopra">{renderUnita(u.num, k + "n", query)}</span>
+                    <span className="frazione-sotto">{renderUnita(u.den, k + "d", query)}</span>
                 </span>
             );
         }
         if (u.tipo === "apice") {
-            return <sup key={k}>{renderUnita(u.contenuto, k + "e")}</sup>;
+            return <sup key={k}>{renderUnita(u.contenuto, k + "e", query)}</sup>;
         }
         if (u.tipo === "limite") {
             return (
                 <span key={k} className="limite">
                     <span className="limite-nome">lim</span>
-                    <span className="limite-punto">{renderUnita(u.punto, k + "p")}</span>
+                    <span className="limite-punto">{renderUnita(u.punto, k + "p", query)}</span>
                 </span>
             );
         }
@@ -36,16 +37,23 @@ function renderUnita(unita, chiave) {
             const pos = u.valore.indexOf("_");
             return (
                 <React.Fragment key={k}>
-                    {u.valore.slice(0, pos)}
-                    <sub>{u.valore.slice(pos + 1)}</sub>
+                    {evidenzia(u.valore.slice(0, pos), query)}
+                    <sub>{evidenzia(u.valore.slice(pos + 1), query)}</sub>
                 </React.Fragment>
             );
+        }
+        if (u.tipo === "testo") {
+            return <React.Fragment key={k}>{evidenzia(u.valore, query)}</React.Fragment>;
         }
         return u.valore;
     });
 }
 
-export default function Formula({ testo }) {
-    const contenuto = useMemo(() => renderUnita(analizza(testo), "f"), [testo]);
-    return <>{contenuto}</>;
+export default function Formula({ testo, query = "" }) {
+    const contenuto = useMemo(() => renderUnita(analizza(testo), "f", query), [testo, query]);
+    return (
+        <span className="formula" role="math" aria-label={testo}>
+            {contenuto}
+        </span>
+    );
 }

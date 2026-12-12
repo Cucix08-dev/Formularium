@@ -1,12 +1,90 @@
-import React from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Formula from "./Formula.jsx";
+import { idFormula, testoFormula } from "../lib/dati.js";
+import { evidenzia } from "../lib/evidenzia.jsx";
 
-export default function Formule({ formule }) {
+function copiaTesto(testo) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(testo);
+    }
+    const area = document.createElement("textarea");
+    area.value = testo;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+        document.execCommand("copy");
+    } finally {
+        document.body.removeChild(area);
+    }
+    return Promise.resolve();
+}
+
+export default function Formule({ formule, capitolo, sezione, query = "", preferiti, togglePreferito }) {
+    const [copiato, setCopiato] = useState(null);
+    const timer = useRef(null);
+
+    useEffect(() => () => clearTimeout(timer.current), []);
+
+    const copia = useCallback((id, testo) => {
+        Promise.resolve(copiaTesto(testo)).then(() => {
+            setCopiato(id);
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => setCopiato(null), 1500);
+        });
+    }, []);
+
     return (
         <dl>
-            {formule.map(([nome, formula]) => (
-                <div key={nome}><dt>{nome}</dt><dd><Formula testo={formula} /></dd></div>
-            ))}
+            {formule.map(([nome, formula]) => {
+                const id = idFormula(capitolo, sezione, nome);
+                const attivo = preferiti ? preferiti.has(id) : false;
+                const testo = testoFormula(formula);
+                return (
+                    <div key={nome} className="formula-riga">
+                        <dt>{evidenzia(nome, query)}</dt>
+                        <dd>
+                            {Array.isArray(formula) ? (
+                                <ol className="passi">
+                                    {formula.map((passo, i) => (
+                                        <li key={i}>
+                                            <Formula testo={passo} query={query} />
+                                        </li>
+                                    ))}
+                                </ol>
+                            ) : (
+                                <Formula testo={formula} query={query} />
+                            )}
+                            <span className="azioni">
+                                <button
+                                    type="button"
+                                    className="azione"
+                                    onClick={() => copia(id, testo)}
+                                    aria-label={`Copia la formula ${nome}`}
+                                >
+                                    {copiato === id ? "Copiata" : "Copia"}
+                                </button>
+                                {togglePreferito && (
+                                    <button
+                                        type="button"
+                                        className={attivo ? "azione preferito attivo" : "azione preferito"}
+                                        onClick={() => togglePreferito(id)}
+                                        aria-pressed={attivo}
+                                        aria-label={
+                                            attivo ? `Rimuovi ${nome} dai preferiti` : `Aggiungi ${nome} ai preferiti`
+                                        }
+                                        title={attivo ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                    >
+                                        {attivo ? "★" : "☆"}
+                                    </button>
+                                )}
+                            </span>
+                        </dd>
+                    </div>
+                );
+            })}
         </dl>
     );
 }

@@ -1,6 +1,25 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
-export default function Header({ query, setQuery, apriIndice }) {
+function temaIniziale() {
+    if (typeof document === "undefined") return "light";
+    const t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") return t;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+    return "light";
+}
+
+export default function Header({ query, setQuery, apriIndice, soloPreferiti, togglePreferiti, numeroPreferiti }) {
+    const [tema, setTema] = useState(temaIniziale);
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = tema;
+        try {
+            localStorage.setItem("formularium-tema", tema);
+        } catch {
+            /* localStorage non disponibile */
+        }
+    }, [tema]);
+
     return (
         <header>
             <div className="header-sinistra">
@@ -26,6 +45,28 @@ export default function Header({ query, setQuery, apriIndice }) {
                     onChange={(e) => setQuery(e.target.value)}
                 />
             </label>
+            <div className="header-destra">
+                <button
+                    type="button"
+                    className={soloPreferiti ? "strumento attivo" : "strumento"}
+                    onClick={togglePreferiti}
+                    aria-pressed={soloPreferiti}
+                    aria-label="Mostra i preferiti"
+                    title="Preferiti"
+                >
+                    <span aria-hidden="true">★</span>
+                    {numeroPreferiti > 0 && <span className="conteggio">{numeroPreferiti}</span>}
+                </button>
+                <button
+                    type="button"
+                    className="strumento"
+                    onClick={() => setTema((t) => (t === "dark" ? "light" : "dark"))}
+                    aria-label={tema === "dark" ? "Passa al tema chiaro" : "Passa al tema scuro"}
+                    title={tema === "dark" ? "Tema chiaro" : "Tema scuro"}
+                >
+                    <span aria-hidden="true">{tema === "dark" ? "☀" : "☾"}</span>
+                </button>
+            </div>
         </header>
     );
 }
