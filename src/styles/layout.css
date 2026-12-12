@@ -435,6 +435,14 @@ button:disabled {
         opacity: 0;
     }
 }
+@keyframes testa-appare {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
 @keyframes sezione-carica {
     from {
         opacity: 0;
@@ -453,6 +461,9 @@ button:disabled {
         transition: none !important;
     }
     .indice.aperto .capitolo {
+        animation: none !important;
+    }
+    .indice.aperto .indice-testa {
         animation: none !important;
     }
     .indice.chiudendo .capitolo,
@@ -666,6 +677,29 @@ mark {
     stroke-linecap: round;
 }
 @media (max-width: 760px) {
+    html, body, #root {
+        height: auto;
+    }
+    #root {
+        display: block;
+    }
+    header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "sinistra destra"
+            "ricerca ricerca";
+        gap: .5rem;
+    }
+    .header-sinistra {
+        grid-area: sinistra;
+    }
+    .ricerca {
+        grid-area: ricerca;
+        width: 100%;
+    }
+    .header-destra {
+        grid-area: destra;
+    }
     .menu {
         display: flex;
     }
@@ -674,6 +708,8 @@ mark {
     }
     .libro {
         display: block;
+        flex: none;
+        min-height: 0;
     }
     .indice {
         position: fixed;
@@ -698,6 +734,12 @@ mark {
     }
     .indice-interno {
         min-height: 100%;
+    }
+    .indice.aperto .capitolo {
+        animation: capitolo-appare .5s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .indice.aperto .indice-testa {
+        animation: testa-appare .4s ease both;
     }
     .chiudi-indice {
         display: flex;

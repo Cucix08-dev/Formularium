@@ -50,7 +50,7 @@ export default function Indice({ struttura, pagina, totale, vai, aperto, chiudi 
                     {struttura.map((c, i) => {
                         const attivo = pagina >= c.inizio && pagina < c.inizio + c.sezioni.length;
                         return (
-                            <div key={c.titolo} className={attivo ? "capitolo attivo" : "capitolo"}>
+                            <div key={c.titolo} className={attivo ? "capitolo attivo" : "capitolo"} style={{ animationDelay: `${i * 45}ms` }}>
                                 <button
                                     className="capitolo-titolo"
                                     onClick={() => vai(c.inizio)}
