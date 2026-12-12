@@ -132,6 +132,19 @@ header strong {
     border: 1px solid var(--riga);
     border-radius: 10px;
     box-shadow: 0 12px 30px rgba(10, 15, 25, .18);
+    transform-origin: top right;
+    animation: capitolo-appare .32s cubic-bezier(.2, .7, .2, 1) both;
+}
+.pannello-strumenti > * {
+    animation: strumento-appare .3s ease both;
+}
+.pannello-strumenti > :nth-child(1) { animation-delay: .04s; }
+.pannello-strumenti > :nth-child(2) { animation-delay: .09s; }
+.pannello-strumenti > :nth-child(3) { animation-delay: .14s; }
+.pannello-strumenti > :nth-child(4) { animation-delay: .19s; }
+@keyframes strumento-appare {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 .pannello-strumenti > .strumento,
 .pannello-strumenti .selettore-lingua {
@@ -709,6 +722,10 @@ button:disabled {
     }
     .menu-lingue,
     .menu-lingue .lingua {
+        animation: none !important;
+    }
+    .pannello-strumenti,
+    .pannello-strumenti > * {
         animation: none !important;
     }
     .marchio-simbolo {

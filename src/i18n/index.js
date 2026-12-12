@@ -2,12 +2,14 @@ import { idFormula } from "../lib/dati.js";
 import it from "./it.js";
 import en from "./en.js";
 import ja from "./ja.js";
+import uk from "./uk.js";
 
-export const TESTI = { it, en, ja };
+export const TESTI = { it, en, ja, uk };
 
 export const LINGUE = [
     { codice: "it", nome: "Italiano", breve: "IT" },
     { codice: "en", nome: "English", breve: "EN" },
+    { codice: "uk", nome: "Українська", breve: "UK" },
     { codice: "ja", nome: "日本語", breve: "日本語" },
 ];
 
@@ -26,6 +28,17 @@ const FUNZIONI = {
         [/\btg\b/g, "tan"],
     ],
     ja: [
+        [/\barccotg\b/g, "arccot"],
+        [/\barcsen\b/g, "arcsin"],
+        [/\barctg\b/g, "arctan"],
+        [/\bsenh\b/g, "sinh"],
+        [/\btgh\b/g, "tanh"],
+        [/\bcotg\b/g, "cot"],
+        [/\bcosec\b/g, "csc"],
+        [/\bsen\b/g, "sin"],
+        [/\btg\b/g, "tan"],
+    ],
+    uk: [
         [/\barccotg\b/g, "arccot"],
         [/\barcsen\b/g, "arcsin"],
         [/\barctg\b/g, "arctan"],
@@ -83,6 +96,7 @@ export function linguaIniziale() {
     }
     const nav = (navigator.language || "it").toLowerCase();
     if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("uk")) return "uk";
     if (nav.startsWith("en")) return "en";
     return "it";
 }
